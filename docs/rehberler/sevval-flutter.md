@@ -1,4 +1,4 @@
-# Kişi 2 – Kişisel Proje Rehberi
+# Şevval – Kişisel Proje Rehberi
 
 **Rol:** Flutter (giriş, profil, mesajlaşma ve bildirim ekranları)
 **Klasörün:** `mobile/` (Dönem 2) · `docs/` (şimdi)
@@ -47,7 +47,7 @@ Uygulamada **kullanıcının kendisiyle ve diğer kullanıcılarla ilgili** ekra
 - [ ] Kendi ekranlarının **Figma mockup'ları**
 - [ ] **Navigasyon yapısı** (Pınar ile ortak)
 - [ ] **UI/UX kararlarının açıklaması** (Bölüm 5): renkler, yazı tipi, neden alt menü kullanıldı vb.
-- [ ] Giriş akışı için **sequence diagram** (Kişi 3 ile birlikte)
+- [ ] Giriş akışı için **sequence diagram** (Yaren ile birlikte)
 
 ---
 
@@ -56,8 +56,8 @@ Uygulamada **kullanıcının kendisiyle ve diğer kullanıcılarla ilgili** ekra
 | Kiminle? | Ne için? |
 |---|---|
 | **Pınar** | Ortak tasarım dili, navigasyon, alt menü yapısı |
-| **Kişi 3** | Giriş, JWT ve e-posta doğrulama akışı nasıl çalışacak |
-| **Kişi 4** | `users`, `messages`, `reviews`, `notifications` tablolarının alanları |
+| **Yaren** | Giriş, JWT ve e-posta doğrulama akışı nasıl çalışacak |
+| **Ada** | `users`, `messages`, `reviews`, `notifications` tablolarının alanları |
 
 ---
 
@@ -99,6 +99,6 @@ Flutter'a yeni başlıyorsan dert etme: Dönem 1'de kod yok. Tatilde günde 1 sa
 
 ## 8. Dikkat edilecekler
 
-- **Şifreler asla düz metin saklanmaz.** Bu sunucunun (Kişi 3) işi, ama ekranda şifreyi loglama veya bir yere yazdırma.
+- **Şifreler asla düz metin saklanmaz.** Bu sunucunun (Yaren) işi, ama ekranda şifreyi loglama veya bir yere yazdırma.
 - **Gereksiz kişisel bilgi gösterme.** Profilde telefon numarası gibi bilgiler görünmemeli.
 - **Pınar ile aynı Flutter dosyasını aynı anda düzenleme.** Ortak dosyalara (tema, router) dokunmadan önce haber ver.
