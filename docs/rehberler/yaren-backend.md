@@ -1,4 +1,4 @@
-# Kişi 3 – Kişisel Proje Rehberi
+# Yaren – Kişisel Proje Rehberi
 
 **Rol:** NestJS sunucu ve REST API
 **Klasörün:** `backend/` (Dönem 2) · `docs/` (şimdi)
@@ -50,8 +50,8 @@ Uygulamanın **beynini** yapıyorsun. Telefondaki uygulama "ilanları getir", "t
 
 ### 3. Görüşmeye kadar (15-16 Aralık)
 - [ ] **Modüller ve sorumlulukları** (auth, users, listings, exchange, messages, admin...)
-- [ ] **UML class diagram** (Kişi 4'ün ER diyagramıyla uyumlu)
-- [ ] **Sequence diagram'lar:** giriş (Kişi 2 ile), ilan oluşturma ve takas (Pınar ile)
+- [ ] **UML class diagram** (Ada'nın ER diyagramıyla uyumlu)
+- [ ] **Sequence diagram'lar:** giriş (Şevval ile), ilan oluşturma ve takas (Pınar ile)
 - [ ] **API tanımları:** her endpoint için yöntem, adres, istek ve cevap örneği (aşağıdaki örneğe bak)
 - [ ] **Güvenlik, hata yönetimi ve performans** tasarım notları
 
@@ -72,8 +72,8 @@ Uygulamanın **beynini** yapıyorsun. Telefondaki uygulama "ilanları getir", "t
 
 | Kiminle? | Ne için? |
 |---|---|
-| **Pınar ve Kişi 2** | Ekranların hangi veriye ihtiyacı var, buna göre API tasarımı |
-| **Kişi 4** | Class diagram ile ER diyagramının uyumu, AI servisinin API'si |
+| **Pınar ve Şevval** | Ekranların hangi veriye ihtiyacı var, buna göre API tasarımı |
+| **Ada** | Class diagram ile ER diyagramının uyumu, AI servisinin API'si |
 
 ---
 
@@ -107,7 +107,7 @@ Uygulamanın **beynini** yapıyorsun. Telefondaki uygulama "ilanları getir", "t
 
 1. Node.js'in LTS sürümünü kur (nodejs.org)
 2. NestJS CLI: `npm install -g @nestjs/cli`
-3. PostgreSQL'i kur (Kişi 4 ile aynı sürüm olsun)
+3. PostgreSQL'i kur (Ada ile aynı sürüm olsun)
 4. Postman'ı kur
 
 ---

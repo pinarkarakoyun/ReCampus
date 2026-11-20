@@ -50,9 +50,9 @@ Ekibin koordinasyonunu yapıyorsun ve uygulamanın **ilan, arama, takas ve yöne
 - [ ] Toplantı tutanağı
 
 ### 3. Görüşmeye kadar (15-16 Aralık)
-- [ ] Takas ve ilan oluşturma için **sequence diagram** (Kişi 3 ile birlikte)
+- [ ] Takas ve ilan oluşturma için **sequence diagram** (Yaren ile birlikte)
 - [ ] Kendi ekranlarının **Figma mockup'ları** (ilan, takas, admin)
-- [ ] **Navigasyon yapısı:** hangi ekrandan hangi ekrana geçiliyor (Kişi 2 ile ortak)
+- [ ] **Navigasyon yapısı:** hangi ekrandan hangi ekrana geçiliyor (Şevval ile ortak)
 - [ ] **Bölüm 7:** WBS, Gantt chart, milestone'lar, risk analizi, Dönem 2 yol haritası
 - [ ] **Bölüm 8:** sonuç bölümü
 - [ ] Toplantı tutanağı
@@ -67,9 +67,9 @@ Ekibin koordinasyonunu yapıyorsun ve uygulamanın **ilan, arama, takas ve yöne
 
 | Kiminle? | Ne için? |
 |---|---|
-| **Kişi 2** | Ekranlar arası geçişler, ortak tasarım dili (renkler, butonlar) |
-| **Kişi 3** | İlan ve takas için hangi API'ler gerekecek (sequence diagram) |
-| **Kişi 4** | `listings` ve `exchange_offers` tablolarının alanları (ER diyagramı) |
+| **Şevval** | Ekranlar arası geçişler, ortak tasarım dili (renkler, butonlar) |
+| **Yaren** | İlan ve takas için hangi API'ler gerekecek (sequence diagram) |
+| **Ada** | `listings` ve `exchange_offers` tablolarının alanları (ER diyagramı) |
 
 ---
 

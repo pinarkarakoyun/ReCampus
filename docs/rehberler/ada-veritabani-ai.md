@@ -1,4 +1,4 @@
-# Kişi 4 – Kişisel Proje Rehberi
+# Ada – Kişisel Proje Rehberi
 
 **Rol:** PostgreSQL veritabanı + yapay zekâ (benzer ilan önerisi) + test planı
 **Klasörün:** `ai/` (Dönem 2) · `docs/` (şimdi)
@@ -85,16 +85,16 @@ Hangi özelliğin nasıl test edileceği ve hangi gereksinimin hangi testle doğ
 
 | Kiminle? | Ne için? |
 |---|---|
-| **Kişi 3** | ER diyagramı ile class diagram uyumu, AI servisinin API'si |
+| **Yaren** | ER diyagramı ile class diagram uyumu, AI servisinin API'si |
 | **Pınar** | İlan ve takas tabloları |
-| **Kişi 2** | Kullanıcı, mesaj ve bildirim tabloları |
+| **Şevval** | Kullanıcı, mesaj ve bildirim tabloları |
 | **Herkes** | Test case'ler için FR listeleri |
 
 ---
 
 ## 5. Dönem 2'de ne yapacaksın?
 
-1. Veritabanı şemasının Kişi 3 ile birlikte kurulması (TypeORM)
+1. Veritabanı şemasının Yaren ile birlikte kurulması (TypeORM)
 2. Sunum için 50-100 örnek ilan (öneriler az veriyle zayıf kalır)
 3. Python + FastAPI ile öneri servisi
 4. Sürdürülebilirlik sayaçlarının hesaplanması
@@ -117,7 +117,7 @@ Hangi özelliğin nasıl test edileceği ve hangi gereksinimin hangi testle doğ
 
 ## 7. Kurulum (tatilde, Dönem 2'den önce)
 
-1. PostgreSQL'i kur (Kişi 3 ile aynı sürüm olsun)
+1. PostgreSQL'i kur (Yaren ile aynı sürüm olsun)
 2. Python 3'ü kur, sanal ortam aç: `python3 -m venv .venv`
 3. Paketler: `pip install scikit-learn fastapi uvicorn`
 

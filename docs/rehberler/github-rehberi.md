@@ -171,9 +171,9 @@ Herkes **çoğunlukla kendi klasöründe** çalışır. Böylece birbirinizin do
 
 | Klasör | Kim? | Ne zaman? |
 |---|---|---|
-| `mobile/` | Pınar + Kişi 2 (Flutter) | Dönem 2 |
-| `backend/` | Kişi 3 (NestJS) | Dönem 2 |
-| `ai/` | Kişi 4 (Python) | Dönem 2 |
+| `mobile/` | Pınar + Şevval (Flutter) | Dönem 2 |
+| `backend/` | Yaren (NestJS) | Dönem 2 |
+| `ai/` | Ada (Python) | Dönem 2 |
 | `docs/` | Herkes | **Şimdi (Dönem 1)** |
 
 **Dönem 1'de herkes sadece `docs/` klasöründe çalışacak.** Bu, Git'i küçük ve güvenli işlerle öğrenmek için iyi bir fırsat.

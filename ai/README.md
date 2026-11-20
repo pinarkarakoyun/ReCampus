@@ -2,6 +2,6 @@
 
 Bu klasörde Python + FastAPI + scikit-learn ile yazılacak küçük öneri servisi yer alacak.
 
-- **Sorumlu:** Kişi 4
+- **Sorumlu:** Ada
 - **Ne zaman:** Dönem 2. Dönem 1'de bu klasörde kod yok.
-- **Rehber:** [Kişi 4](../docs/rehberler/kisi4-veritabani-ai.md)
+- **Rehber:** [Ada](../docs/rehberler/ada-veritabani-ai.md)

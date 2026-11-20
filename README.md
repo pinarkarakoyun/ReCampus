@@ -55,9 +55,9 @@ recampus/
 | Kişi | Alan | Rehber |
 |---|---|---|
 | Pınar (ekip lideri) | Flutter: ilan, takas, admin ekranları | [Rehber](docs/rehberler/pinar-flutter.md) |
-| Kişi 2 | Flutter: giriş, profil, mesajlaşma, bildirim ekranları | [Rehber](docs/rehberler/kisi2-flutter.md) |
-| Kişi 3 | NestJS sunucu ve API | [Rehber](docs/rehberler/kisi3-backend.md) |
-| Kişi 4 | PostgreSQL veritabanı + yapay zekâ + test planı | [Rehber](docs/rehberler/kisi4-veritabani-ai.md) |
+| Şevval | Flutter: giriş, profil, mesajlaşma, bildirim ekranları | [Rehber](docs/rehberler/sevval-flutter.md) |
+| Yaren | NestJS sunucu ve API | [Rehber](docs/rehberler/yaren-backend.md) |
+| Ada | PostgreSQL veritabanı + yapay zekâ + test planı | [Rehber](docs/rehberler/ada-veritabani-ai.md) |
 
 **Herkesin önce okuması gereken:** [GitHub Rehberi](docs/rehberler/github-rehberi.md)
 

@@ -120,9 +120,9 @@ Mevcut genel ikinci el platformları (Letgo, Dolap, Sahibinden, Facebook Marketp
 | Kişi | Alan |
 |---|---|
 | Pınar (lider) | Flutter: ilan, takas, admin ekranları |
-| Kişi 2 | Flutter: giriş, profil, mesajlaşma, bildirim ekranları |
-| Kişi 3 | NestJS sunucu ve API |
-| Kişi 4 | PostgreSQL veritabanı + yapay zekâ + test planı |
+| Şevval | Flutter: giriş, profil, mesajlaşma, bildirim ekranları |
+| Yaren | NestJS sunucu ve API |
+| Ada | PostgreSQL veritabanı + yapay zekâ + test planı |
 
 # 8. Sonuç ve Kaynaklar
 
