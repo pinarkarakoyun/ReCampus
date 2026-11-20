@@ -1,7 +1,6 @@
 # RECAMPUS – Graduation Project I Raporu (Taslak, TR)
 
 > Bu dosya raporun Türkçe taslağıdır. Son hâli İngilizceye çevrilecektir.
-> Canlı taslak (birlikte düzenlenen doküman): https://claude.ai/artifact/PU2FM5ZT48mkVyuLax4LYp
 > Bölümler hocanın "Graduation Project I – Final Documentation Report" belgesindeki 1-8 numaralı başlıkları izler.
 
 **Teslim:** 20 Aralık 2026, 17:00
