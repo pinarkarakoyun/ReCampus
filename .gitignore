@@ -1,0 +1,38 @@
+# --- macOS ---
+.DS_Store
+
+# --- Editörler ---
+.vscode/
+.idea/
+*.iml
+
+# --- Gizli bilgiler (ASLA GitHub'a yüklenmez) ---
+.env
+.env.*
+!.env.example
+
+# --- Flutter / Dart (mobile/) ---
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.packages
+mobile/ios/Pods/
+mobile/android/.gradle/
+mobile/android/local.properties
+
+# --- Node.js / NestJS (backend/) ---
+backend/node_modules/
+backend/dist/
+backend/coverage/
+backend/uploads/
+
+# --- Python (ai/) ---
+ai/__pycache__/
+ai/**/__pycache__/
+ai/.venv/
+ai/venv/
+*.pyc
+
+# --- Word geçici dosyaları ---
+~$*.docx
