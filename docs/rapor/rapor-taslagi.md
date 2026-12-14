@@ -1,24 +1,8 @@
 <!--
-RECAMPUS – CS4001 Project I Final Report (Türkçe çalışma taslağı)
+RECAMPUS – CS4001 Project I Final Report (Türkçe son hâli)
 Kaynak: Google Docs raporu – bu dosya repodaki eşlenik kopyadır.
-Son eşitleme: 10 Aralık 2026
+Son eşitleme: 14 Aralık 2026 (3. danışman görüşmesi öncesi, İngilizce çeviriden önceki son Türkçe sürüm)
 -->
-
-> **Durum (10 Aralık 2026)**
->
-> | Bölüm | Durum | Sorumlu |
-> |---|---|---|
-> | 1–2 Tanıtım, SRS (SDG 1.5, SR-01–SR-07 dahil) | ✅ Tamam | Herkes |
-> | 3 Use case + activity diyagramları | ✅ Tamam | Pınar, Şevval |
-> | 4 SDD (mimari, class, sequence, ER) | ✅ Tamam | Yaren, Ada, Şevval |
-> | 5.1 Wireframe'ler (Şekil 5.1–5.5) | ✅ Pınar kısmı tamam | Pınar |
-> | 5.1 Wireframe'ler (Şekil 5.6+) | ⏳ Bekliyor | Şevval |
-> | 5.2–5.3 Navigasyon, UI/UX | ✅ Tamam | Şevval |
-> | 6.2 Test case'ler | ✅ Pınar kısmı (39 TC) | Herkes |
-> | 6.4 RTM | ⏳ Bekliyor | Ada |
-> | 7 Proje yönetimi (WBS, Gantt, riskler) | ✅ Tamam | Herkes |
-> | 8.1–8.2 Sonuç, gelecek çalışmalar | ✅ Tamam | Pınar |
-> | 8.3 Kaynakça | ⏳ Bekliyor | Ada |
 
 # **RECAMPUS: Üniversite Öğrencileri için Sürdürülebilir İkinci El Alım, Satım ve Takas Platformu**
 
@@ -154,7 +138,7 @@ Sistemin iki kullanıcı rolü vardır: öğrenci ve yönetici. Bir öğrenci ay
 | Proje ekibi | Geliştirici | Sistemi tasarlar, geliştirir, test eder | Teslim edilebilir ve savunulabilir bir sistem |
 | Danışman öğretim üyesi | Değerlendirici | Raporu ve sistemi değerlendirir | Gereksinimlere uygun, tutarlı bir proje |
 
-**Dış sistemler:** E-posta gönderim servisi (doğrulama kodu) ve benzer ilan önerisi servisi.
+**Dış sistemler:** E-posta gönderim servisi (doğrulama kodu) ve yapay zekâ servisi (benzer ilan önerisi, kategori önerisi, fotoğrafla arama).
 
 ## **2.2 Fonksiyonel Gereksinimler**
 
@@ -192,7 +176,7 @@ Fonksiyonel gereksinimler sistemin kullanıcıya sunduğu işlevleri tanımlar. 
 | FR-32 | Yönetici kullanıcıları ve ilanları yönetebilmelidir. | Must | • Yönetici ekranlarına yalnızca yönetici rolündeki hesaplar girebilir. • Yönetici kullanıcı listesini görür, bir kullanıcıyı askıya alabilir ve tekrar aktif edebilir. • Askıya alınan kullanıcı giriş yapamaz, ilanları listede görünmez. • Yönetici herhangi bir ilanı sebep seçerek (uygunsuz içerik, yanlış kategori, yasaklı ürün) kaldırabilir; kaldırılan ilan listede görünmez ve sebep, sahibine giden bildirimde yazar. |
 | FR-33 | Yönetici kategorileri ekleyip düzenleyebilmelidir. | Must | • Aynı isimde ikinci bir kategori eklenemez. • Eklenen kategori ilan formunda ve filtrelerde hemen görünür. • Kategori adı düzenlenince o kategorideki ilanlar yeni adla görünür. |
 | FR-34 | Sistem varsayılan olarak desteklenen tüm üniversitelerin (Antalya'daki beş üniversite) ilanlarını göstermeli; kullanıcı ilanları bir veya birden fazla üniversiteye göre filtreleyebilmelidir. | Must | • Kullanıcı ilk açtığında desteklenen beş üniversitenin tüm ilanlarını görür. • Kullanıcı bir veya birden fazla üniversite seçerek filtreleyebilir; uygulama bu seçimi bir sonraki açılışta hatırlar. • Her ilan kartında ilanın üniversitesi görünür. |
-| FR-35 | Kullanıcı ilanını "acil" olarak işaretleyebilmeli; kullanıcılar acil ilanları filtreleyebilmelidir. | Should | • Her ilan türü acil işaretlenebilir; kartta türle birlikte rozet görünür (Acil Aranıyor, Acil Satılık, Acil Takas). • Acil ilanlar listede normal ilanların üstünde gösterilir. • Kullanıcı "Sadece acil ilanlar" filtresiyle arama yapabilir. • Kullanıcı acil etiketinin süresini kendisi seçer (1, 3 veya 7 gün); süre dolunca etiket otomatik kalkar, kullanıcı isterse tekrar işaretleyebilir. |
+| FR-35 | Kullanıcı ilanını "acil" olarak işaretleyebilmeli; kullanıcılar acil ilanları filtreleyebilmelidir. | Should | • Her ilan türü acil işaretlenebilir; kartta türle birlikte rozet görünür (Acil Aranıyor, Acil Satılık, Acil Takas, Acil Ücretsiz). • Acil ilanlar listede normal ilanların üstünde gösterilir. • Kullanıcı "Sadece acil ilanlar" filtresiyle arama yapabilir. • Kullanıcı acil etiketinin süresini kendisi seçer (1, 3 veya 7 gün); süre dolunca etiket otomatik kalkar, kullanıcı isterse tekrar işaretleyebilir. |
 
 ### **Yapay zekâ ve sürdürülebilirlik (Ada)**
 
@@ -433,7 +417,7 @@ RECAMPUS, istemci–sunucu yapısında üç katmandan oluşur: Flutter mobil uyg
 
 ![system-architecture](gorseller/system-architecture.png)
 
-***Şekil 4.1: RECAMPUS System Architecture (ilk taslak)***  
+***Şekil 4.1: RECAMPUS System Architecture***  
 Diyagram, mobil uygulamanın sunucudaki REST API ile ve API'nin veritabanı, fotoğraf klasörü, yapay zekâ servisi ve e-posta servisiyle nasıl haberleştiğini gösterir. Telefon veritabanına ya da diğer servislere doğrudan bağlanmaz; her istek REST API'den geçer ve kimlik doğrulama JWT ile yapılır. Düz oklar zorunlu bağlantıları, kesikli ok ise isteğe bağlı yapay zekâ bağlantısını gösterir; bu servis çalışmasa da temel işlevler sürer (NFR-11). Sunucu tarafındaki parçalar demo sırasında bir ekip üyesinin dizüstü bilgisayarında çalışır (K-04).
 
 ### **Mimari kararlar**
@@ -530,9 +514,9 @@ RECAMPUS veritabanındaki temel varlıklar ve ilişkiler gösterilmiştir.
 | **REVIEWS (Review)** | PK: id FK: reviewer\_id, reviewee\_id → USERS.id rating, comment | Yalnızca tamamlanmış satış, takas veya ücretsiz verme için değerlendirme yapılır. rating zorunlu ve 1–5; comment isteğe bağlıdır. Aynı işlem için bir kez değerlendirme yapılır (FR-07). |
 | **NOTIFICATIONS (Notification)** | PK: id FK: user\_id → USERS.id notification\_type, message, is\_read, created\_at | Yeni mesaj, teklif, teklif/durum değişikliği veya yönetici işlemi için uygulama içi bildirim saklanır; kullanıcı bildirimi okundu olarak işaretleyebilir (FR-08). |
 
-## **Tablo 4.8. ER diyagramını tamamlayan tablo alanları ve kısıtlar**
+## **Tablo 4.1: ER diyagramını tamamlayan tablo alanları ve kısıtlar**
 
-Aşağıdaki liste ER diyagramını tamamlar. ER sütun adları snake\_case, class diagramındaki property adları camelCase’tir (ör. email\_domain / emailDomain); varlık adları class diagramındaki sınıf adlarıyla eşleştirilmiştir.
+Tablo 4.1, ER diyagramını tamamlar. ER sütun adları snake\_case, class diagramındaki property adları camelCase’tir (ör. email\_domain / emailDomain); varlık adları class diagramındaki sınıf adlarıyla eşleştirilmiştir.
 
 ## **4.5 Yapay Zekâ Özelliklerinin Çalışma Yöntemi**
 
@@ -664,6 +648,7 @@ Bu bölüm, 2.3'teki güvenlik, güvenilirlik ve performans gereksinimlerinin ha
 * **Yapay zekâ zaman aşımı:** Yapay zekâ istekleri en fazla 3 saniye bekletilir. Bu süre aşılırsa istek sonlandırılır; ilan listeleme ve arama gibi diğer işlevler çalışmayı sürdürür (NFR-11).  
   
 
+
 # **5\. Kullanıcı Arayüzü Tasarımı**
 
 ## **5.1 Wireframe'ler (Pınar, Şevval)**
@@ -690,7 +675,23 @@ Kullanıcı anahtar kelimeyle arama yapar; uygulanan filtreler sonuçların üst
 Şekil 5.5: Yönetici paneli: kullanıcılar, ilan kaldırma ve kategoriler  
 Yönetici paneli, admin rolündeki kullanıcıya Profile ekranından açılır (DA-02). Yönetici kullanıcıları askıya alabilir, ilanları sebep belirterek kaldırabilir ve kategorileri yönetebilir (FR-32, FR-33). Geri alınamayan işlemler kırmızı butonla ve onay penceresiyle yapılır; yönetici kendi hesabını askıya alamaz ve aynı isimde ikinci bir kategori eklenemez.
 
-\[Şevval dolduracak: giriş, kayıt, e-posta doğrulama, profil, mesajlaşma ve bildirim ekranları Şekil 5.6'dan itibaren eklenecek.\]
+![wf-6-auth](gorseller/wf-6-auth.png)
+
+**Şekil 5.6:** Kimlik doğrulama ve kayıt süreci tel kafes (wireframe) tasarımları: *Log in* (Giriş Yap), *Sign up* (Kayıt Ol) ve *Verify email* (E-posta Doğrula) ekranları.
+
+Şekil 5.6, platforma erişimi yalnızca doğrulanmış üniversite öğrencileriyle sınırlandırmak amacıyla tasarlanan kimlik doğrulama ve kayıt akışını göstermektedir (**FR-01**–**FR-04**). *Log in* ekranı, kurumsal e-posta adresi ve parola ile oturum açma işlemini sağlar (**FR-04**). *Sign up* ekranı; kullanıcının ad-soyad bilgisini, desteklenen üniversitelere ait e-posta adresini (FR-02), fakülte ve bölüm seçimlerini (FR-01) ve açık KVKK Aydınlatma Metni onayını (**NFR-06**) toplar. Kayıt işleminin ardından *Verify email* ekranı, kurumsal e-posta adresine gönderilen ve belirli bir süre geçerli olan 6 haneli tek kullanımlık doğrulama kodu aracılığıyla hesap sahipliğini doğrular (**FR-03**).
+
+![wf-7-profile](gorseller/wf-7-profile.png)
+
+**Şekil 5.7:** Kullanıcı profili yönetimi tel kafes tasarımları: *Profile* (Profil) ve *Edit Profile* (Profili Düzenle) ekranları.
+
+Şekil 5.7, kullanıcı profili yönetimi gereksinimlerini karşılayan arayüz görünümlerini sunmaktadır (**FR-05**). *Profile* ekranında öğrencinin akademik birim bilgisi, doğrulanmış üniversite öğrencisi rozeti ve aktif ilanlar ile tamamlanan takasları birbirinden ayıran sekmeli yapı yer almaktadır. *Edit Profile* ekranı ise kullanıcıların profil fotoğrafını, görünen adını ve kampüs/yurt notunu güncellemesine olanak tanırken; kampüs içi güven bütünlüğünü korumak amacıyla doğrulanan kurumsal bilgileri (üniversite e-postası, fakülte ve bölüm) salt okunur (değiştirilemez) olarak kilitli tutar.
+
+![wf-8-messaging-notifications](gorseller/wf-8-messaging-notifications.png)
+
+**Şekil 5.8:** Uygulama içi mesajlaşma ve bildirim tel kafes tasarımları: *Messages* (Mesajlar), *Chat* (Sohbet) ve *Notifications* (Bildirimler) ekranları.
+
+Şekil 5.8, uygulama içi iletişim ve uyarı arayüzlerini göstermektedir (**FR-06**, **FR-08**). *Messages* ekranı, alıcı ve satıcı arasındaki aktif sohbetleri son mesaj önizlemeleri, zaman damgaları ve okunmamış mesaj göstergeleriyle listeler (**FR-06**). Bir sohbet dizisi seçildiğinde açılan *Chat* ekranı, öğrencilerin kampüs içi buluşma planlarken işlem bağlamını kaybetmemesi için ilgili ilanın özet şeridini sohbetin üst kısmına sabitler (**FR-06**). Son olarak *Notifications* ekranı; gelen yeni mesajlar, takas teklifi güncellemeleri ve hesap doğrulama adımlarına ilişkin anlık bildirimleri tek merkezde toplar (**FR-08**).
 
 ## **5.2 Navigasyon Yapısı (Şevval)**
 
@@ -842,7 +843,15 @@ Aşağıdaki test case'ler NFR-01–16 için 2.3'teki kabul kriterlerinden (öl�
 
 ## **6.4 Gereksinim İzlenebilirlik Matrisi – RTM (Ada)**
 
-\[Ada dolduracak: RTM'ye 2.6'daki sürdürülebilirlik gereksinimleri (SR-01–SR-07) de satır olarak eklenecek; böylece SDG'lerin tasarım ve test planlarıyla bağlantısı görünür.\]
+| Gereksinim | İlgili FR/NFR | Tasarım bileşeni / API | 6.2’deki test case’ler | Durum |
+| ----- | ----- | ----- | ----- | ----- |
+| SR-01 | FR-20, FR-24, FR-27–29 | Listings, Exchange; `POST /listings`, `GET /listings`, `/exchange-offers`, `/listings/:id/status` | TC-20-01, TC-20-03, TC-24-01, TC-27-01, TC-29-01–03 | Aynı kart yapısı kontrolü eksik |
+| SR-02 | FR-51, FR-29 | Sustainability, Listings; `GET /stats/sustainability`, `/listings/:id/status` | TC-27-01, TC-28-03, TC-29-01–03 | Sayaçların yalnızca tamamlanan işlemleri sayması için test eksik |
+| SR-03 | FR-05, FR-51 | Users, Sustainability; `GET /users/:id`, `GET /stats/sustainability` | TC-05-01 | Platform toplam sayaçları için FR-51 testi eksik |
+| SR-04 | FR-30, FR-34 | Listings; `POST /listings`, `GET /listings` | TC-30-01, TC-34-01, TC-34-02 | Kargo seçeneğinin bulunmadığını kontrol eden test eksik |
+| SR-05 | FR-21, NFR-08 | Mobil fotoğraf işleme, Listings; `POST /listings` | TC-21-01, TC-21-02, TC-NFR08-01 | Cihazda sıkıştırma, 1280 px ve 1 MB kontrolleri eksik |
+| SR-06 | NFR-15, K-01 | Listings, Exchange, Messaging | TC-NFR15-01, TC-20-01, TC-27-01, TC-06-01, TC-29-01 | Akışlarda ödeme istenmediğini kontrol eden test eksik |
+| SR-07 | FR-02, FR-03, NFR-06 | Auth, Users, Listings, Messaging; `/auth/verify-email`, `/users/:id` | TC-02-01, TC-02-02, TC-03-01–03, TC-05-01, TC-NFR06-01 | Mevcut testlerle kapsanıyor |
 
 # **7\. Proje Yönetimi ve Uygulama Planı**
 
@@ -854,7 +863,7 @@ Sistem, ücretsiz ve açık kaynaklı araçlarla kurulur; proje bütçesi 0 TL'd
 | :---- | :---- | :---- | :---- |
 | Mobil uygulama | Flutter (Dart) | Tek kod tabanıyla Android ve iOS; ekipte Flutter eğitimi olan üye var | Ionic \+ Angular: web bilgisini kullanır ama daha az "native" his verir |
 | Sunucu | NestJS (Node.js, TypeScript) | Modüler yapısı Angular'a benzer; ekipte Angular deneyimi var | Express: daha basit ama yapıyı elle kurmak gerekir |
-| Veritabanı | PostgreSQL \+ TypeORM | Veriler ilişkisel (ilan, kullanıcı, teklif); ücretsiz; ER tasarımına uygun | Firebase: Cloud Storage artık Blaze (kullanıldıkça öde) planı gerektiriyor ([Firebase](https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024)); Firestore ilişkisel değil |
+| Veritabanı | PostgreSQL \+ TypeORM | Veriler ilişkisel (ilan, kullanıcı, teklif); ücretsiz; ER tasarımına uygun | Firebase: Cloud Storage artık Blaze (kullanıldıkça öde) planı gerektiriyor; Firestore ilişkisel değil |
 | Yapay zekâ | Python, FastAPI, scikit-learn | TF-IDF, cosine similarity ve görsel arama için önceden eğitilmiş CNN modelleri (ör. ResNet) hazır; ücretli API gerekmez | Ücretli LLM API'leri: 0 TL kuralına aykırı |
 | Kimlik doğrulama | JWT, bcrypt, e-posta doğrulama kodu | Standart, durumsuz (stateless) ve mobil istemciye uygun | Oturum (session) tabanlı doğrulama |
 | E-posta | Nodemailer \+ SMTP | Doğrulama kodu için yeterli, ücretsiz | Hazır e-posta servisleri |
@@ -957,8 +966,8 @@ Proje geliştirme ve demo sürecinde karşılaşılabilecek teknik, operasyonel 
 ## **8.1 Özet (Pınar)**
 
 RECAMPUS, Antalya'daki beş üniversitenin öğrencilerinin kullanılabilir durumdaki eşyalarını satabildiği, takas edebildiği, ücretsiz verebildiği ve aradıkları ürünler için ilan açabildiği bir mobil platformdur. Projenin amacı, kampüste hâlâ kullanılabilir olan ürünlerin atılmasını önlemek ve öğrenciler arasında güvenilir, ücretsiz bir paylaşım kanalı oluşturmaktır. Proje bu nedenle başta SDG 12 olmak üzere ilgili Sürdürülebilir Kalkınma Amaçlarına göre değerlendirilmiş ve sürdürülebilirlik etkisi tahmini değerlerle değil, gerçek işlem verisiyle ölçülecek şekilde tasarlanmıştır (1.5, 2.6).  
-Bu dönem sistemin analiz, tasarım ve planlama aşamaları tamamlanmıştır. Gereksinim belirtiminde 27 fonksiyonel, 16 fonksiyonel olmayan ve 7 sürdürülebilirlik gereksinimi tanımlanmış, her biri öncelik ve kabul kriteriyle ilişkilendirilmiştir. Sistem analizi kapsamında genel use case diyagramı, altı ana use case için ayrıntılı açıklamalar ve üç activity diyagramı hazırlanmıştır. Tasarım aşamasında Flutter, NestJS, PostgreSQL ve Python yapay zekâ servisinden oluşan mimari; class, sequence ve ER diyagramları ile REST API tanımları ortaya konmuş, kullanıcı arayüzü Figma'da wireframe olarak tasarlanmıştır.  
-Test planında birim, entegrasyon ve sistem testlerinden oluşan bir strateji, 63 test case ve gereksinimleri tasarım bileşenleri ile testlere bağlayan izlenebilirlik matrisi hazırlanmıştır. Proje yönetimi bölümünde iş kırılım yapısı, Gantt şeması, risk analizi ve ikinci dönem için 13 haftalık uygulama yol haritası tanımlanmıştır. Böylece sistem, ikinci dönemde doğrudan geliştirmeye geçilebilecek şekilde hazırdır.
+Bu dönem sistemin analiz, tasarım ve planlama aşamaları tamamlanmıştır. Gereksinim belirtiminde 27 fonksiyonel, 16 fonksiyonel olmayan ve 7 sürdürülebilirlik gereksinimi tanımlanmış, her biri öncelik ve kabul kriteriyle ilişkilendirilmiştir. Sistem analizi kapsamında genel use case diyagramı, yedi ana use case için ayrıntılı açıklamalar ve üç activity diyagramı hazırlanmıştır. Tasarım aşamasında Flutter, NestJS, PostgreSQL ve Python yapay zekâ servisinden oluşan mimari; class, sequence ve ER diyagramları ile REST API tanımları ortaya konmuş, kullanıcı arayüzü Figma'da wireframe olarak tasarlanmıştır.  
+Test planında birim, entegrasyon ve sistem testlerinden oluşan bir strateji, 79 test case ve gereksinimleri tasarım bileşenleri ile testlere bağlayan izlenebilirlik matrisi hazırlanmıştır. Proje yönetimi bölümünde iş kırılım yapısı, Gantt şeması, risk analizi ve ikinci dönem için 13 haftalık uygulama yol haritası tanımlanmıştır. Böylece sistem, ikinci dönemde doğrudan geliştirmeye geçilebilecek şekilde hazırdır.
 
 ## **8.2 Beklenen Zorluklar ve Sonraki Adımlar (Pınar)**
 
@@ -967,4 +976,36 @@ Rapor danışman geri bildirimlerine göre düzeltilip 20 Aralık'ta teslim edil
 
 ## **8.3 Kaynakça (Ada)**
 
-\[Ada dolduracak: kaynakçaya 1.5'teki SDG analizinin kaynağı eklenecek, ör. United Nations, "Transforming our world: the 2030 Agenda for Sustainable Development," A/RES/70/1, 2015.\]
+\[1\] Flutter, “Flutter Documentation.” \[Online\]. Available: [https\://docs.flutter.dev/](https://docs.flutter.dev/). \[Accessed: Dec. 11, 2026\].
+
+\[2\] NestJS, “NestJS Documentation.” \[Online\]. Available: [https\://docs.nestjs.com/](https://docs.nestjs.com/). \[Accessed: Dec. 11, 2026\].
+
+\[3\] PostgreSQL Global Development Group, “PostgreSQL Documentation.” \[Online\]. Available: [https\://www\.postgresql.org/docs/](https://www.postgresql.org/docs/). \[Accessed: Dec. 11, 2026\].
+
+\[4\] TypeORM, “TypeORM Documentation.” \[Online\]. Available: [https\://typeorm.io/docs/](https://typeorm.io/docs/). \[Accessed: Dec. 11, 2026\].
+
+\[5\] FastAPI, “FastAPI Documentation.” \[Online\]. Available: [https\://fastapi.tiangolo.com/](https://fastapi.tiangolo.com/). \[Accessed: Dec. 11, 2026\].
+
+\[6\] scikit-learn developers, “TfidfVectorizer.” \[Online\]. Available: [https\://scikit-learn.org/stable/modules/generated/sklearn.feature\_extraction.text.TfidfVectorizer.html](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html). \[Accessed: Dec. 11, 2026\].
+
+\[7\] scikit-learn developers, “Cosine Similarity.” \[Online\]. Available: [https\://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine\_similarity.html](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html). \[Accessed: Dec. 11, 2026\].
+
+\[8\] K. He, X. Zhang, S. Ren, and J. Sun, “Deep Residual Learning for Image Recognition,” in *Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)*, 2016, pp. 770–778, doi: 10.1109/CVPR.2016.90.
+
+\[9\] pytest developers, “pytest Documentation.” \[Online\]. Available: [https\://docs.pytest.org/en/stable/](https://docs.pytest.org/en/stable/). \[Accessed: Dec. 11, 2026\].
+
+\[10\] Jest, “Jest Documentation.” \[Online\]. Available: [https\://jestjs.io/docs/getting-started](https://jestjs.io/docs/getting-started). \[Accessed: Dec. 11, 2026\].
+
+\[11\] Postman, “Postman Documentation.” \[Online\]. Available: [https\://learning.postman.com/docs/](https://learning.postman.com/docs/). \[Accessed: Dec. 11, 2026\].
+
+\[12\] Nodemailer, “Nodemailer Documentation: SMTP Transport.” \[Online\]. Available: [https\://nodemailer.com/smtp.html](https://nodemailer.com/smtp.html). \[Accessed: Dec. 11, 2026\].
+
+\[13\] M. Jones, J. Bradley, and N. Sakimura, “JSON Web Token (JWT),” RFC 7519, May 2015\. \[Online\]. Available: [https\://www\.rfc-editor.org/rfc/rfc7519](https://www.rfc-editor.org/rfc/rfc7519). \[Accessed: Dec. 11, 2026\].
+
+\[14\] GitHub, “GitHub Docs.” \[Online\]. Available: [https\://docs.github.com/](https://docs.github.com/). \[Accessed: Dec. 11, 2026\].
+
+\[15\] Figma, “Figma Help Center.” \[Online\]. Available: [https\://help.figma.com/](https://help.figma.com/). \[Accessed: Dec. 11, 2026\].
+
+\[16\] draw.io, “draw.io Documentation.” \[Online\]. Available: [https\://www\.drawio.com/docs/](https://www.drawio.com/docs/). \[Accessed: Dec. 11, 2026\].
+
+\[17\] United Nations, “Transforming our world: the 2030 Agenda for Sustainable Development,” UN General Assembly Resolution A/RES/70/1, 2015\. \[Online\]. Available: [https\://sdgs.un.org/2030agenda](https://sdgs.un.org/2030agenda). \[Accessed: Dec. 11, 2026\].
