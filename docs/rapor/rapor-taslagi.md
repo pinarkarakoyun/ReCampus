@@ -975,7 +975,7 @@ Projenin kilometre taşları aşağıda verilmiştir:
 | :---- | :---- | :---- | :---- |
 | M1 | 1\. danışman görüşmesi | 24 Kasım 2026 | Tamamlandı |
 | M2 | 2\. danışman görüşmesi | 1 Aralık 2026 | Tamamlandı |
-| M3 | 3\. danışman görüşmesi | 15 Aralık 2026 | Planlandı |
+| M3 | 3\. danışman görüşmesi | 15 Aralık 2026 | Tamamlandı |
 | M4 | Dönem 1 final rapor teslimi | 20 Aralık 2026 | Planlandı |
 | M5 | Geliştirme ortamı hazır | 21 Şubat 2027 | Planlandı |
 | M6 | Temel akış çalışıyor (kayıt, giriş, ilan oluşturma) | 21 Mart 2027 | Planlandı |
