@@ -1,7 +1,7 @@
 <!--
 RECAMPUS – CS4001 Project I Final Report (Türkçe son hâli)
 Kaynak: Google Docs raporu – bu dosya repodaki eşlenik kopyadır.
-Son eşitleme: 14 Aralık 2026 (3. danışman görüşmesi öncesi, İngilizce çeviriden önceki son Türkçe sürüm)
+Son eşitleme: 19 Aralık 2026 (teslim edilecek İngilizce rapordaki değişiklikler işlendi)
 -->
 
 # **RECAMPUS: Üniversite Öğrencileri için Sürdürülebilir İkinci El Alım, Satım ve Takas Platformu**
@@ -12,12 +12,12 @@ Son eşitleme: 14 Aralık 2026 (3. danışman görüşmesi öncesi, İngilizce �
 
 ### **Problem tanımı**
 
-Üniversite öğrencileri her dönem sonunda ders kitabı, masa lambası, küçük ev eşyası ve kırtasiye gibi hâlâ kullanılabilir durumdaki ürünleri elinde tutar ya da atar. Aynı kampüste başka öğrenciler ise bu ürünlerin aynısını sıfırdan satın alır. Arz ve talep aynı kampüste olmasına rağmen iki tarafı buluşturan öğrenciye özel bir kanal yoktur.  
+Üniversite öğrencileri her dönem sonunda ders kitabı, masa lambası, küçük ev eşyası ve kırtasiye gibi hâlâ kullanılabilir durumdaki ürünleri elinde tutar ya da atar. Southampton Üniversitesi'nde yapılan bir çalışma da benzer bir durumu aktarır: akademik yıl sonunda üniversiteden ayrılan öğrenciler, yeniden kullanılabilir durumdaki çok miktarda eşyayı elden çıkarır \[1\]. Aynı kampüste başka öğrenciler ise bu ürünlerin aynısını sıfırdan satın alabilir. Arz ve talep aynı kampüste bulunabilmesine rağmen iki tarafı buluşturan öğrenciye özel bir kanal yoktur.  
 Mevcut genel ikinci el platformları (Letgo, Dolap, Sahibinden, Facebook Marketplace) bu ihtiyacı tam karşılamaz. Bu platformlarda kullanıcıların öğrenci olduğu doğrulanmaz, ders bazlı arama yapılamaz ve takas yalnızca mesajlaşarak, kayıt altına alınmadan yapılabilir.
 
 ### **Motivasyon**
 
-> * **Maliyet:** Öğrenciler sınırlı bütçeyle yaşar. Ders kitabı ve yurt eşyası gibi geçici ihtiyaçlar için yeni ürün almak gereksiz bir masraftır.  
+> * **Maliyet:** Öğrenciler sınırlı bütçeyle yaşar. Ders kitabı ve yurt eşyası gibi geçici ihtiyaçlar için yeni ürün almak gereksiz bir masraftır. Konya'da 399 üniversite öğrencisiyle yapılan bir ankette fiyat odaklılık ile çevrim içi ikinci el ürünleri yeniden satın alma niyeti arasında anlamlı bir ilişki bulunmuştur \[2\].  
 > * **Güven:** Genel platformlarda karşı tarafın kim olduğu bilinmez. Aynı üniversiteden doğrulanmış bir öğrenciyle kampüste elden alışveriş yapmak daha güvenlidir.  
 > * **Sürdürülebilirlik:** Kullanılabilir eşyaların yeniden kullanılması atığı ve yeni üretim ihtiyacını azaltır (bkz. 1.5).  
 > * **Para olmadan paylaşım:** Öğrencilerin bir kısmı ürününü satmak yerine takas etmek veya ücretsiz vermek ister. Mevcut platformlar bu işlemleri ayrı bir akış olarak desteklemez.
@@ -28,7 +28,7 @@ Mevcut genel ikinci el platformları (Letgo, Dolap, Sahibinden, Facebook Marketp
 > 2. Satış, takas, ücretsiz verme ve "aranıyor" işlemlerini tek bir ilan yapısıyla desteklemek.  
 > 3. Üniversite e-posta adresiyle doğrulanmış, güvenilir bir kampüs topluluğu oluşturmak.  
 > 4. Ders ismine, fakülteye, bölüme ve kategoriye göre arama ile öğrencinin aradığı ürüne hızlı ulaşmasını sağlamak.  
-> 5. Platformun sürdürülebilirlik etkisini tahmini iddialarla değil, gerçek işlem verisiyle (yeniden kullanılan, takas edilen, ücretsiz verilen ürün sayısı) göstermek.
+> 5. Platformun sürdürülebilirlik etkisini tahmini iddialarla değil, gerçek işlem verisiyle (satılan, takas edilen, ücretsiz verilen ürün sayısı) göstermek.
 
 ## **1.2 Proje Kapsamı, Beklenen Çıktılar ve Sınırlamalar**
 
@@ -51,7 +51,8 @@ Tüm özellikler tek bir mobil uygulamada sunulur ve aynı REST API'yi kullanır
 > * Uygulama mağazalarında (Google Play, App Store) yayın hedeflenmez.  
 > * Mesajlar anlık iletilmez; uygulama yeni mesajları birkaç saniyede bir sunucudan sorgular (polling). Anlık mesajlaşma (WebSocket) zaman kalırsa eklenir.  
 > * Uygulama yalnızca İngilizce arayüzle sunulur; çoklu dil desteği kapsam dışıdır.  
-> * Yalnızca Antalya'daki beş üniversite desteklenir; diğer şehirlerdeki üniversiteler kapsam dışıdır.
+> * Yalnızca Antalya'daki beş üniversite desteklenir; diğer şehirlerdeki üniversiteler kapsam dışıdır.  
+> * İlk sürümde şifre sıfırlama yoktur; şifresini unutan öğrenci hesabını uygulama üzerinden kurtaramaz.
 
 ### **Üniversite kapsamı**
 
@@ -59,16 +60,16 @@ RECAMPUS ilk sürümde yalnızca Antalya'daki beş üniversitenin öğrencilerin
 
 ## **1.3 Arka Plan Araştırması ve Benzer Sistemler**
 
-Türkiye'de öğrencilerin ikinci el ürün için kullandığı dört platform incelenmiştir: Letgo, Dolap, Sahibinden ve Facebook Marketplace. Dördü de genel kitleye hitap eder; hiçbiri öğrenci doğrulaması, yapılandırılmış takas ve ders bazlı aramayı birlikte sunmaz.  
-**Letgo** konum bazlı arama yapan genel bir ilan platformudur ve sonradan güvenli ödeme ve kargo hizmeti eklemiştir. "Ders kitabı" aramasında ilk sıralarda ücretli olarak öne çıkarılmış ve aramayla ilgisiz ilanlar görülmüştür. Ayrıca son altı ay içinde ilan vermemiş kullanıcılardan ilk ilanda ücretli "vitamin" paketi istenmektedir; bu durum platformda ücretsiz ilan vermeyi fiilen ortadan kaldırmaktadır.  
-**Dolap** kargo ile çalışan bir ikinci el uygulamasıdır. Ürün yüklemek ücretsizdir; satıştan komisyon alınır ve kargo ücreti alıcı ya da satıcı tarafından ödenir. Arama sonuçları daha ilgilidir ancak üniversite, bölüm veya derse göre filtre yoktur.  
+Türkiye'de öğrencilerin ikinci el ürün için kullandığı dört platform incelenmiştir: Letgo, Dolap, Sahibinden ve Facebook Marketplace. Konya'daki üniversite öğrencileriyle yapılan bir ankette en çok kullanılan platform Sahibinden olmuş, Letgo ve Dolap da belirtilen platformlar arasında yer almıştır \[2\]. Dördü de genel kitleye hitap eder; hiçbiri öğrenci doğrulaması, yapılandırılmış takas ve ders bazlı aramayı birlikte sunmaz.  
+**Letgo** konum bazlı arama yapan genel bir ilan platformudur ve sonradan güvenli ödeme ve kargo hizmeti eklemiştir. "Ders kitabı" aramasında ilk sıralarda ücretli olarak öne çıkarılmış ve aramayla ilgisiz ilanlar görülmüştür. Ayrıca inceleme sırasında, bir süredir ilan vermemiş bazı kullanıcılardan ilan vermek için ücretli "vitamin" paketi istendiği görülmüştür; bu durum platformda ücretsiz ilan vermeyi sınırlamaktadır.  
+**Dolap** kargo ile çalışan bir ikinci el uygulamasıdır. Ürün yüklemek ücretsizdir; satıştan komisyon alınır \[3\] ve kargo ücreti sipariş tutarına göre alıcı ya da satıcı tarafından ödenir veya ikisi arasında paylaşılır \[4\]. Arama sonuçları daha ilgilidir ancak üniversite, bölüm veya derse göre filtre yoktur.  
 **Sahibinden** en geniş ilan platformudur. Araç ilanlarında e-Devlet doğrulaması vardır, ancak bu bir öğrenci doğrulaması değildir. Takas yalnızca ilanda "takasa uygun" notuyla belirtilebilir.  
-**Facebook Marketplace** ücretsizdir ve elden teslime dayanır; ücretsiz ürünler için ayrı bir kategori vardır. Elden yapılan işlemlerde Facebook ödemeye karışmaz ve alıcı koruması sunmaz. "Antalya, 65 km" filtresiyle yapılan aramada başka şehirlerden ilanların da listelendiği görülmüştür.
+**Facebook Marketplace** ücretsizdir ve elden teslime dayanır; ücretsiz ürünler için ayrı bir kategori vardır. Elden yapılan işlemlerde Facebook ödemeye karışmaz ve alıcı koruması sunmaz \[5\]. "Antalya, 65 km" filtresiyle yapılan aramada başka şehirlerden ilanların da listelendiği görülmüştür.
 
 | Özellik | Letgo | Dolap | Sahibinden | FB Marketplace |
 | :---- | :---- | :---- | :---- | :---- |
 | Öğrenci doğrulaması | Yok | Yok | Yok (araçta e-Devlet) | Yok |
-| Takas | Yok | Yok | İlanda not olarak | Yalnızca mesajla |
+| Takas | Yalnızca mesajla | Ayrı akış yok | İlanda not olarak | Yalnızca mesajla |
 | Ücretsiz verme | Yok | Yok | Yok | Ayrı kategori |
 | "Aranıyor" ilanı | Yok | Yok | Yok | Yok |
 | Ders ve bölüme göre arama | Yok | Yok | Yok | Yok |
@@ -78,15 +79,15 @@ Türkiye'de öğrencilerin ikinci el ürün için kullandığı dört platform i
 
 ## **1.4 Önerilen Çözüm ve Avantajları**
 
-RECAMPUS, incelenen platformların bıraktığı boşluğu tek bir mobil uygulamada kapatır: yalnızca doğrulanmış öğrencilerin bulunduğu, satış, takas, ücretsiz verme ve "aranıyor" işlemlerini aynı ilan yapısıyla destekleyen bir kampüs pazar yeri.
+RECAMPUS, incelenen platformların bıraktığı boşluğu tek bir mobil uygulamada kapatır: yalnızca üniversite e-postası doğrulanmış kullanıcıların bulunduğu, satış, takas, ücretsiz verme ve "aranıyor" işlemlerini aynı ilan yapısıyla destekleyen bir kampüs pazar yeri.
 
 | Avantaj | Nasıl sağlanır? | Karşıladığı eksik |
 | :---- | :---- | :---- |
 | Güvenilir topluluk | Kayıtta üniversite e-postasına doğrulama kodu gönderilir | Dört platformda da öğrenci doğrulaması yok |
-| Parasız paylaşım | Takas teklifi durum akışı (beklemede, kabul, red, iptal, tamamlandı) ve ayrı "ücretsiz" ilan türü | Takas ancak mesajla, kayıt dışı yapılabiliyor |
+| Parasız paylaşım | Takas teklifi durum akışı (beklemede, kabul, red, iptal) ve ayrı "ücretsiz" ilan türü | Takas ancak mesajla, kayıt dışı yapılabiliyor |
 | İhtiyaca yönelik arama | Ders ismi, fakülte ve bölüm etiketi ile filtre; "aranıyor" ilanları | Genel aramalar ilgisiz sonuç getiriyor |
 | Kampüste güvenli teslim | İlanda yazılan kampüs buluşma yeri ve uygulama içi mesajlaşma | Elden teslim korumasız; kargo masraflı |
-| Ücretsiz kullanım | Komisyon, kargo ve öne çıkarma ücreti yok | Letgo ve Dolap'ta artan ücretler |
+| Ücretsiz kullanım | Komisyon, kargo ve öne çıkarma ücreti yok | Letgo ve Dolap'taki ücretler |
 | Ölçülebilir sürdürülebilirlik | Sayaçlar gerçek işlem verisinden hesaplanır | Hiçbir platform etkiyi göstermiyor |
 | Kişiselleştirilmiş keşif | Benzer ilan önerisi, otomatik kategori önerisi ve fotoğrafla ürün arama | — |
 
@@ -94,7 +95,7 @@ Sistem açısından RECAMPUS üç katmandan oluşur: Flutter mobil uygulama, Nes
 
 ## **1.5 BM Sürdürülebilir Kalkınma Amaçları (UN SDG) Analizi**
 
-RECAMPUS'un ele aldığı mühendislik problemi, kampüste hâlâ kullanılabilir durumdaki eşyaların atılması ve aynı ürünlerin başka öğrenciler tarafından yeniden satın alınmasıdır. Bu doğrudan bir tüketim ve atık problemi olduğu için proje, Birleşmiş Milletler 2030 Gündemi'ndeki 17 Sürdürülebilir Kalkınma Amacı (Sustainable Development Goals, SDGs) içinden ilişkili olanlara göre değerlendirilmiştir. Seçilen amaçlar aşağıda gerekçelendirilmiş, problem tanımına ve tasarım kararlarına etkisi açıklanmış ve 2.6'da ölçülebilir gereksinimlere dönüştürülmüştür.
+RECAMPUS'un ele aldığı mühendislik problemi, kampüste hâlâ kullanılabilir durumdaki eşyaların atılabilmesi ve aynı ürünlerin başka öğrenciler tarafından yeniden satın alınabilmesidir. Bu doğrudan bir tüketim ve atık problemi olduğu için proje, Birleşmiş Milletler 2030 Gündemi'ndeki 17 Sürdürülebilir Kalkınma Amacı (Sustainable Development Goals, SDGs) \[6\] içinden ilişkili olanlara göre değerlendirilmiştir. Seçilen amaçlar aşağıda gerekçelendirilmiş, problem tanımına ve tasarım kararlarına etkisi açıklanmış ve 2.6'da ölçülebilir gereksinimlere dönüştürülmüştür.
 
 ### **İlgili SDG'ler ve gerekçeleri**
 
@@ -111,7 +112,7 @@ SDG 4 (Nitelikli Eğitim) de ders kitaplarına daha düşük maliyetle erişim s
 ### **SDG'lerin problem tanımına, formülasyona ve çözüme etkisi**
 
 * **Problem tanımı:** SDG 12 nedeniyle problem, öğrencilerin ucuz ürün bulması olarak değil, kullanılabilir ürünlerin kampüs içinde yeniden kullanılamaması olarak tanımlanmıştır. Bu yüzden projenin başarı ölçütü satış hacmi değil, yeniden kullanılan ürün sayısıdır (1.1, proje hedefi 5).  
-* **Formülasyon:** Para gerektirmeyen dolaşım satışla aynı önemde ele alınmış; takas ve ücretsiz verme ayrı ilan türleri ve kayıt altına alınan bir takas teklifi akışı olarak gereksinimlere girmiştir (FR-20, FR-27–29). Etkinin tahmini değerlerle değil, gerçek işlem verisiyle gösterilmesi bir kısıt olarak belirlenmiştir (FR-51, SR-02).  
+* **Formülasyon:** Para gerektirmeyen dolaşım satışla aynı önemde ele alınmış; takas ve ücretsiz verme ayrı ilan türleri ve kayıt altına alınan bir takas teklifi akışı olarak gereksinimlere girmiştir (FR-20, FR-27–29). Etkinin tahmini değerlerle değil, gerçek işlem verisiyle gösterilmesi bir gereksinim olarak belirlenmiştir (FR-51, SR-02).  
 * **Çözüm tasarımı:** SDG 11 ve SDG 13 doğrultusunda kargo kapsam dışı bırakılmış, teslim kampüste elden yapılacak şekilde tasarlanmış ve platform Antalya'daki üniversitelerle sınırlandırılmıştır (FR-30, FR-34). Fotoğrafların cihazda küçültülmesi gibi kaynak kullanımını azaltan kararlar 2.6'da gereksinim olarak tanımlanmıştır.
 
 ### **Olası sosyal, çevresel ve ekonomik etkiler**
@@ -121,7 +122,7 @@ Aşağıdaki tablo, projenin beklenen olumlu etkilerini, olası olumsuz etkileri
 | Boyut | Olumlu etki | Olası olumsuz etki | Alınan önlem |
 | :---- | :---- | :---- | :---- |
 | Çevresel | Kullanılabilir ürünler atılmaz; yeni ürün üretimi ve kargo ihtiyacı azalır. | Ürünler ucuzladığı için gereksiz alım artabilir (rebound etkisi). Sunucu ve fotoğraf depolama enerji tüketir. | Platformda reklam ve ücretli öne çıkarma yoktur; başarı satış hacmiyle değil, yeniden kullanım sayaçlarıyla ölçülür (SR-02, SR-06). Fotoğraf sayısı ve boyutu sınırlıdır ve fotoğraflar cihazda küçültülür (FR-21, SR-05). |
-| Sosyal | Öğrenciler arasında güvene dayalı bir paylaşım topluluğu oluşur; bütçesi kısıtlı öğrenciler ihtiyaç duydukları ürünlere ücretsiz ya da düşük maliyetle ulaşır. | Yüz yüze buluşmalarda güvenlik riski oluşabilir. Alan adı sistemde kayıtlı olmayan üniversitelerin öğrencileri ve İngilizce arayüzü kullanamayanlar dışarıda kalabilir. Kişisel veriler kötüye kullanılabilir. | Yalnızca doğrulanmış öğrenciler işlem yapar, buluşma yeri kampüste belirlenir ve e-posta ile telefon gösterilmez (SR-07, FR-30). Yeni üniversite alan adları veritabanına eklenebilir (V-02); arayüz dili bir varsayım olarak kabul edilmiştir (V-04). Kurallara uymayan hesaplar yönetici tarafından askıya alınır (FR-32). |
+| Sosyal | Öğrenciler arasında güvene dayalı bir paylaşım topluluğu oluşur; bütçesi kısıtlı öğrenciler ihtiyaç duydukları ürünlere ücretsiz ya da düşük maliyetle ulaşır. | Yüz yüze buluşmalarda güvenlik riski oluşabilir. Alan adı sistemde kayıtlı olmayan üniversitelerin öğrencileri ve İngilizce arayüzü kullanamayanlar dışarıda kalabilir. Kişisel veriler kötüye kullanılabilir. | Yalnızca üniversite e-postası doğrulanmış kullanıcılar işlem yapar, buluşma yeri kampüste belirlenir ve e-posta ile telefon gösterilmez (SR-07, FR-30). Yeni üniversite alan adları veritabanına eklenebilir (V-02); arayüz dili bir varsayım olarak kabul edilmiştir (V-04). Kurallara uymayan hesaplar yönetici tarafından askıya alınır (FR-32). |
 | Ekonomik | Öğrencilerin ders kitabı ve yurt eşyası harcaması azalır; platform kullanıcıdan ücret almaz. | Kampüs çevresindeki kırtasiye ve ikinci el satıcılarının gelirini azaltabilir. Platformun gelir modeli olmadığı için uzun vadeli işletimi garanti değildir. | Proje akademik kapsamda ve şehir ölçeğinde çalıştığı için yerel satıcılara etkisi sınırlı kalır. Altyapı ücretsiz araçlarla kurulmuştur ve işletim maliyeti yoktur (K-01, NFR-15). |
 
 # **2\. Yazılım Gereksinim Belirtimi (SRS)**
@@ -142,16 +143,16 @@ Sistemin iki kullanıcı rolü vardır: öğrenci ve yönetici. Bir öğrenci ay
 
 ## **2.2 Fonksiyonel Gereksinimler**
 
-Fonksiyonel gereksinimler sistemin kullanıcıya sunduğu işlevleri tanımlar. Gereksinimler sorumlu ekip üyesine göre gruplanmış ve numaralandırılmıştır: FR-01–19 Şevval, FR-20–49 Pınar, FR-50–59 Ada. Öncelikler Must (zorunlu), Should (önemli) ve Nice (zaman kalırsa) olarak belirlenmiştir.
+Fonksiyonel gereksinimler sistemin kullanıcıya sunduğu işlevleri tanımlar. Gereksinimler sorumlu ekip üyesine göre gruplanmış ve numaralandırılmıştır. Her üyeye ayrılmış bir numara bloğu vardır (FR-01–19 Şevval, FR-20–49 Pınar, FR-50–59 Ada); böylece yeni gereksinimler numaralar değişmeden eklenebilir. Şu an kullanılan numaralar FR-01–08, FR-20–35 ve FR-50–53'tür. Öncelikler Must (zorunlu), Should (önemli) ve Nice (zaman kalırsa) olarak belirlenmiştir.
 
 ### **Kimlik, profil, iletişim (Şevval)**
 
 | No | Gereksinim | Öncelik | Kabul kriterleri |
 | :---- | :---- | :---- | :---- |
 | FR-01 | Kullanıcı e-posta ve şifreyle kayıt olabilmelidir. | Must | • Kayıt formunda ad-soyad, üniversite e-posta adresi, fakülte, bölüm ve en az 8 karakterli şifre alanları zorunludur. • Girilen e-posta adresi sistemde daha önce kayıtlıysa kayıt reddedilir ve İngilizce hata mesajı gösterilir (NFR-16). • Şifre veritabanında düz metin olarak değil, bcrypt ile hash'lenmiş şekilde saklanır (NFR-01). • Form onaylandığında hesap "doğrulanmamış" durumda oluşturulur ve doğrulama kodu ekranına yönlendirilir. |
-| FR-02 | Sistem yalnızca desteklenen üniversite alan adlarındaki e-postalarla kayda izin vermelidir. | Must | • Girilen e-posta adresinin alan adı (ör. `@ogr.antalya.edu.tr`), sistemde kayıtlı üniversite alan adlarıyla karşılaştırılır. • Genel e-posta sağlayıcıları (ör. `@gmail.com`) veya listede olmayan alan adları girildiğinde kayıt reddedilir ve geçerli bir üniversite e-postası girilmesi gerektiği İngilizce olarak belirtilir. • Alan adı eşleştiğinde kullanıcının üniversite ve şehir bilgisi ilgili üniversite kaydından otomatik atanır. |
+| FR-02 | Sistem yalnızca desteklenen üniversite alan adlarındaki e-postalarla kayda izin vermelidir. | Must | • Girilen e-posta adresinin alan adı (ör. `@std.antalya.edu.tr`), sistemde kayıtlı üniversite alan adlarıyla karşılaştırılır. • Genel e-posta sağlayıcıları (ör. `@gmail.com`) veya listede olmayan alan adları girildiğinde kayıt reddedilir ve geçerli bir üniversite e-postası girilmesi gerektiği İngilizce olarak belirtilir. • Alan adı eşleştiğinde kullanıcının üniversite ve şehir bilgisi ilgili üniversite kaydından otomatik atanır. |
 | FR-03 | Sistem kayıt sonrası e-postaya doğrulama kodu göndermeli; kod girilmeden hesap etkinleşmemelidir. | Must | • Kayıt sonrasında kullanıcının üniversite e-posta adresine tek kullanımlık 6 haneli doğrulama kodu gönderilir. • E-posta doğrulaması tamamlanmadan kullanıcı giriş yapamaz, ilan veremez ve mesaj gönderemez. • Doğru kod geçerlilik süresi (10 dakika) içinde girildiğinde hesap "aktif" duruma geçer. • Art arda 5 hatalı denemeden sonra doğrulama geçici olarak kısıtlanır ve yeni kod talep etme seçeneği sunulur (NFR-05). |
-| FR-04 | Kullanıcı giriş ve çıkış yapabilmelidir. | Must | • Aktif hesaba sahip kullanıcı doğru e-posta ve şifre ile giriş yaptığında sistem geçerli bir JWT token üretir (NFR-02) ve kullanıcıyı ana sayfaya yönlendirir. • E-posta veya şifre hatalıysa giriş reddedilir ve İngilizce hata mesajı gösterilir; 5 hatalı denemeden sonra kısa süreli bekleme uygulanır (NFR-05). • Askıya alınmış (FR-32) kullanıcıların girişi engellenir. • Kullanıcı çıkış yaptığında cihazdaki JWT oturum bilgisi silinir ve giriş ekranına yönlendirilir. |
+| FR-04 | Kullanıcı giriş ve çıkış yapabilmelidir. | Must | • Aktif hesaba sahip kullanıcı doğru e-posta ve şifre ile giriş yaptığında sistem geçerli bir JWT token üretir (NFR-02) ve kullanıcıyı ana sayfaya yönlendirir. • E-posta veya şifre hatalıysa giriş reddedilir ve İngilizce hata mesajı gösterilir; 15 dakika içinde 5 hatalı denemeden sonra giriş, doğru şifreyle bile 15 dakika engellenir (NFR-05). • Askıya alınmış (FR-32) kullanıcıların girişi engellenir. • Kullanıcı çıkış yaptığında cihazdaki JWT oturum bilgisi silinir ve giriş ekranına yönlendirilir. |
 | FR-05 | Kullanıcı profilini görüntüleyip düzenleyebilmelidir. | Must | • Profil ekranında kullanıcının adı-soyadı, üniversitesi, fakülte ve bölüm bilgisi ile isteğe bağlı profil fotoğrafı görüntülenir. • Profilde kullanıcının tamamlanan işlemlerinden hesaplanan **satılan**, **takas edilen** ve **ücretsiz verilen** ürün sayıları (FR-51) ile ortalama puanı ve aldığı yorumlar (FR-07) yer alır. • Telefon numarası veya açık adres gibi gereksiz kişisel bilgiler profilde gösterilmez (NFR-06). • Kullanıcı düzenleme ekranından profil fotoğrafını, fakülte ve bölüm bilgisini (sistemde tanımlı listeden) güncelleyebilir; e-posta ve üniversite bilgisi değiştirilemez. |
 | FR-06 | Kullanıcı bir ilan üzerinden satıcıyla mesajlaşabilmelidir. | Must | • Kullanıcı aktif bir ilanın detay sayfasındaki mesajlaşma butonuna bastığında ilgili ilan üzerinden satıcıyla yeni bir sohbet başlatır veya mevcut sohbete yönlendirilir. • Boş mesaj gönderilemez; gönderilen her mesaj gönderen bilgisi ve zaman damgasıyla kaydedilir. • Açık olan sohbet ekranı yeni mesajları birkaç saniyede bir sunucudan sorgulayarak (polling) kronolojik sırada listeler. • Kullanıcı kendi oluşturduğu ilana mesaj gönderemez. |
 | FR-07 | Tamamlanan işlemden sonra taraflar birbirini puanlayıp yorum yapabilmelidir. | Should | • Yalnızca durumu "satıldı", "takas edildi" veya "verildi" (FR-29) olarak tamamlanmış işlemlerde taraflar birbirini değerlendirebilir. • Değerlendirmede 1 ile 5 yıldız arasında puan seçimi zorunludur; metin yorumu ise isteğe bağlıdır. • Her kullanıcı aynı işlem için karşı tarafa yalnızca bir kez puan ve yorum gönderebilir; verilen puan kullanıcının profil ortalamasına otomatik yansır. |
@@ -169,11 +170,11 @@ Fonksiyonel gereksinimler sistemin kullanıcıya sunduğu işlevleri tanımlar. 
 | FR-25 | Kullanıcı ilana ders ismi ve akademik alan (fakülte \> bölüm, ör. Mühendislik \> Bilgisayar Mühendisliği ya da yalnızca Mühendislik) ekleyebilmeli; ilanlar ders ismi, fakülte ve bölüme göre aranabilmelidir. | Should | • Ders ismi ve akademik alan isteğe bağlıdır. • Fakülte ve bölüm sistemde tanımlı listeden seçilir; bölüm seçmeden yalnızca fakülte seçilebilir. • Ders ismiyle arama yapılabilir; fakülte ve bölüme göre filtrelenebilir. |
 | FR-26 | Kullanıcı ilanları favorilere ekleyebilmelidir. | Must | • Kalp ikonuna basınca ilan favorilere eklenir, tekrar basınca çıkarılır. • Kullanıcı kendi ilanını favorilere ekleyemez. • Favoriler profilde ayrı bir listede görünür. • Silinen veya tamamlanan ilan favori listesinden kalkar. |
 | FR-27 | Kullanıcı takas ilanına kendi ilanını önererek takas teklifi gönderebilmelidir. | Must | • "Takas teklif et" butonu yalnızca takas ilanlarında görünür, kullanıcının kendi ilanında görünmez. • Kullanıcı kendi yayındaki ilanlarından birini seçer; hiç ilanı yoksa önce ilan oluşturması gerektiği söylenir. • Aynı ilana bekleyen teklifi varken ikinci teklif gönderemez. • Teklif iki tarafın teklif listesinde "beklemede" olarak görünür. |
-| FR-28 | İlan sahibi takas teklifini kabul veya reddedebilmeli; teklif sahibi iptal edebilmelidir. | Must | • İlan sahibi gelen teklifleri, önerilen ilanla birlikte görür. • Kabul edilen teklif "kabul edildi" olur; aynı ilana gelmiş diğer bekleyen teklifler otomatik olarak "reddedildi" olur. • Teklif sahibi teklifini yalnızca "beklemede" durumundayken iptal edebilir. • Bir teklif kabul edilince, aynı ilanla verilmiş diğer bekleyen teklifler otomatik olarak iptal edilir. • Her durum değişikliğinde karşı tarafa bildirim gider (FR-08). |
-| FR-29 | Kullanıcı ilanı satıldı, takas edildi, verildi veya bulundu olarak tamamlayabilmelidir. | Must | • Yalnızca ilan sahibi, istediği zaman tamamlayabilir. • Durum ilan türüne göre gelir: satış → satıldı, takas → takas edildi, ücretsiz → verildi, aranıyor → bulundu. • Tamamlanan ilan listede ve aramada görünmez; sahibinin profilinde "tamamlandı" olarak kalır ve düzenlenemez. • Kabul edilmiş takas teklifi olan ilan tamamlanınca iki taraftaki ilan da "takas edildi" olur. |
+| FR-28 | İlan sahibi takas teklifini kabul veya reddedebilmeli; teklif sahibi beklemedeki teklifini iptal edebilmelidir. Kabul edilmiş bir teklifi, takas tamamlanmadan önce iki taraf da iptal edebilmelidir. | Must | • İlan sahibi gelen teklifleri, önerilen ilanla birlikte görür. • Kabul edilen teklif "kabul edildi" olur; aynı ilana gelmiş diğer bekleyen teklifler otomatik olarak "reddedildi" olur. • Teklif sahibi "beklemede" olan teklifini iptal edebilir. "Kabul edildi" durumundaki teklifi ise takas tamamlanmadan önce iki taraf da iptal edebilir. • Bir teklif kabul edilince, aynı ilanla verilmiş diğer bekleyen teklifler otomatik olarak iptal edilir. • Bir teklif kabul edildikten sonra iki ilan da yeni teklif alamaz ve yeni tekliflerde kullanılamaz. Kabul edilmiş teklif iptal edilirse iki ilan da yeniden yeni tekliflere açılır. • Her durum değişikliğinde karşı tarafa bildirim gider (FR-08). |
+| FR-29 | Kullanıcı ilanı satıldı, takas edildi, verildi veya bulundu olarak tamamlayabilmelidir. | Must | • Yalnızca ilan sahibi, istediği zaman tamamlayabilir. • Durum ilan türüne göre gelir: satış → satıldı, takas → takas edildi, ücretsiz → verildi, aranıyor → bulundu. • Tamamlanan ilan listede ve aramada görünmez; sahibinin profilinde "tamamlandı" olarak kalır ve düzenlenemez. • Kabul edilmiş takas teklifi olan ilan tamamlanınca iki taraftaki ilan da "takas edildi" olur. • Satış veya ücretsiz ilanda ilan sahibi, ilan hakkında kendisiyle mesajlaşan kullanıcılar arasından karşı tarafı seçer (FR-06). Takasta karşı taraf, kabul edilen teklifi veren kullanıcıdır. Bu iki kullanıcı daha sonra birbirini değerlendirebilir (FR-07). |
 | FR-30 | Kullanıcı ilan oluştururken teslim için buluşma yerini metin olarak yazabilmelidir. | Should | • Alan isteğe bağlıdır, en fazla 100 karakterdir (ör. "Mühendislik fakültesi kantini"). • Yazılan yer ilan detayında görünür. • Taraflar buluşmayı mesajlaşma (FR-06) üzerinden netleştirir. |
 | FR-31 | Kaldırıldı (şikayet özelliği danışman görüşmesinde kapsam dışı bırakıldı; numara başka bir gereksinime verilmez). | \- | \- |
-| FR-32 | Yönetici kullanıcıları ve ilanları yönetebilmelidir. | Must | • Yönetici ekranlarına yalnızca yönetici rolündeki hesaplar girebilir. • Yönetici kullanıcı listesini görür, bir kullanıcıyı askıya alabilir ve tekrar aktif edebilir. • Askıya alınan kullanıcı giriş yapamaz, ilanları listede görünmez. • Yönetici herhangi bir ilanı sebep seçerek (uygunsuz içerik, yanlış kategori, yasaklı ürün) kaldırabilir; kaldırılan ilan listede görünmez ve sebep, sahibine giden bildirimde yazar. |
+| FR-32 | Yönetici kullanıcıları ve ilanları yönetebilmelidir. | Must | • Yönetici ekranlarına yalnızca yönetici rolündeki hesaplar girebilir. • Yönetici kullanıcı listesini görür, bir kullanıcıyı askıya alabilir ve tekrar aktif edebilir. • Askıya alınan kullanıcı giriş yapamaz ve açık oturumuna devam edemez; ilanları listede görünmez. • Yönetici herhangi bir ilanı sebep seçerek (yasaklı ürün, spam veya tekrarlanan ilan, uygunsuz içerik, diğer) kaldırabilir; kaldırılan ilan listede görünmez ve sebep, sahibine giden bildirimde yazar. |
 | FR-33 | Yönetici kategorileri ekleyip düzenleyebilmelidir. | Must | • Aynı isimde ikinci bir kategori eklenemez. • Eklenen kategori ilan formunda ve filtrelerde hemen görünür. • Kategori adı düzenlenince o kategorideki ilanlar yeni adla görünür. |
 | FR-34 | Sistem varsayılan olarak desteklenen tüm üniversitelerin (Antalya'daki beş üniversite) ilanlarını göstermeli; kullanıcı ilanları bir veya birden fazla üniversiteye göre filtreleyebilmelidir. | Must | • Kullanıcı ilk açtığında desteklenen beş üniversitenin tüm ilanlarını görür. • Kullanıcı bir veya birden fazla üniversite seçerek filtreleyebilir; uygulama bu seçimi bir sonraki açılışta hatırlar. • Her ilan kartında ilanın üniversitesi görünür. |
 | FR-35 | Kullanıcı ilanını "acil" olarak işaretleyebilmeli; kullanıcılar acil ilanları filtreleyebilmelidir. | Should | • Her ilan türü acil işaretlenebilir; kartta türle birlikte rozet görünür (Acil Aranıyor, Acil Satılık, Acil Takas, Acil Ücretsiz). • Acil ilanlar listede normal ilanların üstünde gösterilir. • Kullanıcı "Sadece acil ilanlar" filtresiyle arama yapabilir. • Kullanıcı acil etiketinin süresini kendisi seçer (1, 3 veya 7 gün); süre dolunca etiket otomatik kalkar, kullanıcı isterse tekrar işaretleyebilir. |
@@ -183,7 +184,7 @@ Fonksiyonel gereksinimler sistemin kullanıcıya sunduğu işlevleri tanımlar. 
 | No | Gereksinim | Öncelik | Kabul kriterleri |
 | :---- | :---- | :---- | :---- |
 | FR-50 | Sistem ilan detayında benzer ilanları önermelidir. | Must | En çok 5 benzer ve yayındaki ilan aynı kategoriye göre önerilir. İlanın kendisi, sahibinin kendi ilanları ve yayında olmayan ilanlar sonuçlardan çıkarılır. Eşleşme yoksa boş sonuç gösterilir; ilan detay sayfası kullanılabilir kalır.  |
-| FR-51 | Sistem yeniden kullanılan, takas edilen ve ücretsiz verilen ürün sayılarını tamamlanan işlemlerden hesaplayıp göstermelidir. | Must | Sayaçlar yalnızca tamamlanan satış, takas ve ücretsiz verme işlemlerinden hesaplanır. Üç işlem türü ayrı sayılır; bekleyen veya iptal edilmiş işlemler sayılmaz. Tamamlanan aynı işlem sayaçlara yalnızca bir kez yansır.  |
+| FR-51 | Sistem yeniden kullanılan, takas edilen ve ücretsiz verilen ürün sayılarını tamamlanan işlemlerden hesaplayıp göstermelidir. | Must | Sayaçlar yalnızca tamamlanan satış, takas ve ücretsiz verme işlemlerinden hesaplanır. Üç işlem türü ayrı sayılır; bekleyen veya iptal edilmiş işlemler sayılmaz. Tamamlanan aynı işlem sayaçlara yalnızca bir kez yansır. Tamamlanan bir takas, iki tarafın profil sayacına 1'er, platform toplamına ise 2 ekler; çünkü iki ürün yeniden kullanılmış olur.  |
 | FR-52 | Sistem ilan başlığına göre kategori önerebilmelidir. | Must | Başlığa göre kategori önerilir; öğrenci öneriyi kabul edebilir veya değiştirebilir. Başlık boşsa ya da eşleşme bulunamazsa manuel kategori seçimi sunulur. Servis 3 saniyede yanıt vermezse öğrenci manuel seçimle devam eder.  |
 | FR-53 | Kullanıcı bir ürünün fotoğrafını çekerek veya galeriden seçerek görsel olarak benzer ilanları arayabilmelidir. | Must | Öğrenci kameradan fotoğraf çeker veya galeriden JPG/PNG görsel seçer. En çok 10 yayındaki benzer ilan sonuçlarda gösterilir. Geçersiz görsel veya eşleşme bulunmaması durumunda uyarı/boş sonuç gösterilir; uygulama çalışmayı sürdürür.  |
 
@@ -198,7 +199,7 @@ Fonksiyonel olmayan gereksinimler, sistemin işlevlerini hangi kalite ölçütle
 | NFR-03 | Güvenlik | Yönetici işlemleri yalnızca admin rolüne sahip kullanıcılar tarafından yapılabilmelidir. | Must | Öğrenci hesabının token'ıyla Postman'den tüm yönetici endpoint'lerine istek atılır. Her biri 403 hatası ile reddedilir ve veride değişiklik olmaz. |
 | NFR-04 | Güvenlik | API'ye gelen tüm veriler sunucu tarafında doğrulanmalıdır (boş alan, uzunluk, tür). | Must | Postman ile her endpoint'e boş, çok uzun ve yanlış türde veri gönderilir. API 400 hatası döner ve veritabanına kayıt yapılmaz. |
 | NFR-05 | Güvenlik | Giriş ve doğrulama kodu denemeleri sınırlandırılmalıdır (15 dakika içinde 5 hatalı giriş denemesinden sonra hesap 15 dakika kilitlenir; doğrulama kodu için FR-03'teki sınır geçerlidir). | Must | Postman ile art arda 6 hatalı giriş denemesi yapılır. 6\. deneme reddedilir ve kilit süresince doğru şifreyle de giriş yapılamaz. |
-| NFR-06 | Gizlilik | Profilde telefon numarası gibi gereksiz kişisel bilgiler gösterilmemeli; kişisel veriler KVKK'ya uygun bir aydınlatma metniyle işlenmelidir. Diğer kullanıcılar yalnızca ad, üniversite, bölüm ve puanı görebilir; e-posta adresi gösterilmez. | Must | Postman ile başka bir kullanıcının profil bilgisi istenir, cevapta e-posta ve telefon bulunmaz. Kayıt ekranında KVKK aydınlatma metninin gösterildiği kontrol edilir. |
+| NFR-06 | Gizlilik | Profilde telefon numarası gibi gereksiz kişisel bilgiler gösterilmemeli; kişisel veriler KVKK'ya \[7\] uygun bir aydınlatma metniyle işlenmelidir. Diğer kullanıcılar yalnızca ad, üniversite, bölüm ve puanı görebilir; e-posta adresi gösterilmez. | Must | Postman ile başka bir kullanıcının profil bilgisi istenir, cevapta e-posta ve telefon bulunmaz. Kayıt ekranında KVKK aydınlatma metninin gösterildiği kontrol edilir. |
 | NFR-07 | Performans | 100 ilanlık veriyle ilan listesi yerel ağda 2 saniyeden kısa sürede yüklenmelidir. | Should | Veritabanına 100 örnek ilan eklenir ve Postman'den liste isteği 10 kez atılır. Tüm cevap süreleri 2 saniyenin altında olur. |
 | NFR-08 | Performans | İlan başına fotoğraf sayısı ve boyutu sınırlandırılmalıdır (sınırlar için bkz. FR-21). | Must | Bir ilana 6\. fotoğraf ve 5 MB'tan büyük bir dosya yüklenmeye çalışılır. İki istek de reddedilir ve sunucudaki fotoğraf klasörüne dosya kaydedilmez. |
 | NFR-09 | Kullanılabilirlik | Yeni bir kullanıcı kayıt sonrası ilk ilanını 3 dakikadan kısa sürede verebilmelidir. | Should | Uygulamayı ilk kez kullanan 5 öğrenciye "ilk ilanını ver" görevi verilir ve süre kronometreyle tutulur. En az 4'ü 3 dakikanın altında tamamlar. |
@@ -222,7 +223,7 @@ Projeyi sınırlayan ve ekibin değiştiremediği koşullar:
 | :---- | :---- | :---- |
 | K-01 | Proje bütçesi 0 TL'dir; tüm araç ve servisler ücretsiz olmalıdır. | NFR-15, 7.1 |
 | K-02 | Proje iki akademik dönemde tamamlanır: Dönem 1 analiz ve tasarım, Dönem 2 geliştirme ve test içindir. | 1.2 |
-| K-03 | Ekip 4 kişiden oluşur ve her üye bir katmandan sorumludur. | 7.2 |
+| K-03 | Ekip 4 kişiden oluşur ve her üyenin bir ana sorumluluk alanı vardır; Flutter uygulamasında iki üye çalışır. | 7.2 |
 | K-04 | Ücretli sunucu kullanılmaz; sunucu bir ekip üyesinin dizüstü bilgisayarında çalışır. Test ve demo yalnızca Android cihazda yapılır. | NFR-13, 7.1 |
 | K-05 | Üniversite bilgi sistemlerine erişim yoktur; öğrenci doğrulaması yalnızca e-posta alan adıyla yapılabilir. | FR-02, 1.2 |
 
@@ -246,7 +247,7 @@ Sistemin çalışmak için ihtiyaç duyduğu dış parçalar (bağlantı ayrınt
 | :---- | :---- | :---- | :---- |
 | B-01 | SMTP e-posta servisi (Nodemailer ile) | Doğrulama kodu gönderilemez, yeni kayıtlar tamamlanamaz. Mevcut kullanıcılar etkilenmez. | FR-03 |
 | B-02 | Python yapay zekâ servisi (FastAPI) | Benzer ilan, kategori önerisi ve fotoğrafla arama çalışmaz. Temel işlevler etkilenmez. | FR-50, FR-52, FR-53, NFR-11 |
-| B-03 | Önceden eğitilmiş CNN modeli (ör. ResNet) ve scikit-learn kütüphanesi | Yapay zekâ servisi öneri üretemez. | FR-50, FR-53 |
+| B-03 | Önceden eğitilmiş CNN modeli (ör. ResNet), bu modeli çalıştıran PyTorch ve torchvision kütüphaneleri ve scikit-learn kütüphanesi | Yapay zekâ servisi öneri üretemez. | FR-50, FR-53 |
 | B-04 | PostgreSQL veritabanı ve sunucudaki fotoğraf klasörü | Sistem veri okuyamaz ve yazamaz; uygulama kullanılamaz. | 7.1 |
 | B-05 | Flutter SDK, Node.js ve GitHub | Geliştirme ve kod birleştirme yapılamaz. | NFR-13, NFR-14 |
 
@@ -259,7 +260,7 @@ Bu bölüm, sistemin kullanıcıyla ve dış servislerle nasıl haberleştiğini
 | DA-01 | Kullanıcı arayüzü | Kullanıcılar sisteme Flutter ile geliştirilen mobil uygulamadan erişir. Uygulama Android ve iOS için tek kod tabanından üretilir; tüm arayüz metinleri İngilizcedir. Ekran tasarımları 5\. bölümde verilecektir. | NFR-13, NFR-16, 5 |
 | DA-02 | Kullanıcı arayüzü | Yönetici işlemleri aynı mobil uygulamada, yalnızca admin rolündeki kullanıcılara görünen ekranlardan yapılır; ayrı bir web paneli yoktur. | FR-32, FR-33, NFR-03 |
 | DA-03 | Yazılım arayüzü | E-posta servisi: API, Nodemailer ile bir SMTP sunucusuna bağlanır ve kayıt sırasında 6 haneli doğrulama kodunu gönderir. Gönderim başarısız olursa kullanıcıya hata gösterilir ve kodu yeniden isteyebilir. | FR-03, B-01 |
-| DA-04 | Yazılım arayüzü | Yapay zekâ servisi: API, Python (FastAPI) servisine JSON ile HTTP isteği gönderir. Benzer ilan önerisinde ilan kimliği, kategori önerisinde ilan başlığı, fotoğrafla aramada fotoğraf gönderilir; servis ilan kimlikleri ya da kategori adı döndürür. | FR-50, FR-52, FR-53, B-02 |
+| DA-04 | Yazılım arayüzü | Yapay zekâ servisi: API, Python (FastAPI) servisine JSON ile HTTP isteği gönderir. Benzer ilan önerisinde görüntülenen ilanın ve aynı kategorideki yayındaki ilanların başlık ve açıklamaları, kategori önerisinde ilan başlığı ve güncel kategori adları, fotoğrafla aramada ise fotoğraf ve yayındaki ilanların kayıtlı görsel vektörleri gönderilir. Servis ilan kimlikleri ya da kategori adı döndürür. Bir ilan fotoğrafı yüklendiğinde servis fotoğrafın görsel vektörünü de hesaplar ve API bu vektörü veritabanına kaydeder. | FR-50, FR-52, FR-53, B-02 |
 | DA-05 | Yazılım arayüzü | Veri saklama: API, PostgreSQL veritabanına TypeORM ile bağlanır. İlan fotoğrafları sunucudaki fotoğraf klasöründe saklanır; veritabanında yalnızca dosya yolu tutulur. | FR-21, B-04, 7.1 |
 | DA-06 | İletişim | Mobil uygulama ile API arasındaki tüm istek ve cevaplar JSON formatındadır; fotoğraflar multipart/form-data ile yüklenir. | FR-21, NFR-12 |
 | DA-07 | İletişim | Kimlik doğrulama gerektiren isteklerde JWT, "Authorization: Bearer" başlığında gönderilir. İletişim HTTPS ile yapılır; yalnızca yerel ağdaki test ve demo ortamında HTTP kullanılabilir. | NFR-02, V-05 |
@@ -278,7 +279,7 @@ Bu bölüm, 1.5'te seçilen SDG'lerden türetilen mühendislik gereksinimlerini 
 | SR-04 | Teslim kampüste elden yapılmalı, sistemde kargo seçeneği bulunmamalı ve platform Antalya'daki üniversitelerle sınırlı olmalıdır. | 11.6, 13.3 | Must | Uygulamada kargo seçeneği yoktur. Listelenen ilanların tümü Antalya'daki beş üniversiteden birine aittir. | FR-30, FR-34, 1.2 |
 | SR-05 | Fotoğraflar sunucuya gönderilmeden önce cihazda küçültülmeli ve sıkıştırılmalıdır (uzun kenar en fazla 1280 piksel). | 12, 13 (dolaylı) | Should | 5 MB'lık bir JPG fotoğraf yüklendiğinde sunucuya kaydedilen dosyanın uzun kenarı 1280 pikseli, boyutu 1 MB'ı geçmez. | FR-21, NFR-08, MK-04 |
 | SR-06 | Platform ücretsiz kalmalı; komisyon, ilan ücreti veya öne çıkarma ücreti alınmamalıdır. | 11 | Must | İlan verme, takas, mesajlaşma ve ilan tamamlama akışlarının hiçbir adımında ödeme istenmez. | NFR-15, K-01 |
-| SR-07 | Yalnızca doğrulanmış öğrenciler işlem yapabilmeli ve kişisel iletişim bilgileri diğer kullanıcılara gösterilmemelidir. | 11 | Must | FR-03 ve NFR-06'nın kabul kriterleri sağlanır: doğrulanmamış hesap ilan veremez ve mesaj gönderemez; başka kullanıcının profilinde e-posta ve telefon bulunmaz. | FR-02, FR-03, NFR-06 |
+| SR-07 | Yalnızca üniversite e-postası doğrulanmış kullanıcılar işlem yapabilmeli ve kişisel iletişim bilgileri diğer kullanıcılara gösterilmemelidir. | 11 | Must | FR-03 ve NFR-06'nın kabul kriterleri sağlanır: doğrulanmamış hesap ilan veremez ve mesaj gönderemez; başka kullanıcının profilinde e-posta ve telefon bulunmaz. | FR-02, FR-03, NFR-06 |
 
 # **3\. Sistem Analizi ve Use Case Modelleme**
 
@@ -348,6 +349,19 @@ Bu bölüm, 1.5'te seçilen SDG'lerden türetilen mühendislik gereksinimlerini 
 | İstisnalar | 1a. Öğrencinin yayında ilanı yoksa "Önce bir ilan oluşturun" mesajı ve "İlan Ver" bağlantısı gösterilir. 4a. Bu ilana bekleyen teklifi varsa gönderim reddedilir. 4b. İlan bu arada silindiyse ya da tamamlandıysa teklif gönderilemez. |
 | Son koşul | Teklif "beklemede" durumunda ve ilan sahibi bildirim almış. Akış UC-28 (Respond to Exchange Offer) ile devam eder. |
 
+#### **UC-28: Takas Teklifine Yanıt Ver (Respond to Exchange Offer)**
+
+| Alan | İçerik |
+| :---- | :---- |
+| Aktör | Öğrenci (ilan sahibi); öğrenci (teklif veren) |
+| İlgili gereksinim | FR-28, FR-08 |
+| Ön koşul | Öğrenci giriş yapmış ve takas ilanlarından birine gelmiş "beklemede" bir teklif var. |
+| Tetikleyici | İlan sahibi gelen teklifler listesini açar. |
+| Ana akış | 1\. Sistem gelen teklifleri önerilen ilanlarla birlikte gösterir.2\. İlan sahibi bir teklifte "Kabul et"i seçer.3\. Sistem teklifi "kabul edildi" yapar.4\. Sistem aynı ilana gelen diğer bekleyen teklifleri "reddedildi" yapar.5\. Sistem aynı önerilen ilanla verilmiş diğer bekleyen teklifleri iptal eder.6\. Sistem her durum değişikliğini karşı tarafa bildirir.7\. Taraflar buluşmayı mesajlaşarak ayarlar. |
+| Alternatif akış | 2a. İlan sahibi "Reddet"i seçer. Teklif "reddedildi" olur ve teklif veren bildirim alır.2b. İlan sahibi yanıt vermeden önce teklif veren teklifi iptal eder. Teklif "iptal edildi" olur ve ilan sahibi bildirim alır.7a. Takas tamamlanmadan önce taraflardan biri kabul edilmiş teklifi iptal eder. Teklif "iptal edildi" olur, karşı taraf bildirim alır ve iki ilan da yeniden yeni tekliflere açılır. |
+| İstisnalar | 2c. Teklif reddedilmiş veya iptal edilmişse ya da takas tamamlanmışsa teklif iptal edilemez. |
+| Son koşul | Teklif "kabul edildi", "reddedildi" veya "iptal edildi" durumunda ve karşı taraf bilgilendirilmiş. Buluşmadan sonra ilan tamamlanır (FR-29). Teklif kabul edilmiş durumdayken iki ilan da yeni teklif alamaz ve yeni tekliflerde kullanılamaz. |
+
 #### **UC-32: Kullanıcıları ve İlanları Yönet (Manage Users & Listings)**
 
 | Alan | İçerik |
@@ -357,7 +371,7 @@ Bu bölüm, 1.5'te seçilen SDG'lerden türetilen mühendislik gereksinimlerini 
 | Ön koşul | Yönetici, yönetici rolüne sahip bir hesapla giriş yapmış. |
 | Tetikleyici | Yönetici admin panelini açar. |
 | Ana akış | 1\. Sistem paneli gösterir (Kullanıcılar, İlanlar, Kategoriler). 2\. Yönetici "Kullanıcılar"ı seçer; sistem listeyi ad, e-posta, üniversite ve durum bilgisiyle gösterir. 3\. Yönetici bir kullanıcıyı arar ve seçer. 4\. Yönetici "Askıya al"a basar. 5\. Sistem onay ister. 6\. Yönetici onaylar. 7\. Sistem kullanıcıyı "askıda" yapar ve ilanlarını listeden gizler. 8\. Kullanıcı listede "askıda" olarak görünür. |
-| Alternatif akış | 4a. Kullanıcı zaten askıdaysa yönetici "Aktif et"e basar; kullanıcının ilanları tekrar görünür. 2a. Yönetici "İlanlar"ı seçer, bir ilanı bulur ve "Kaldır"a basar. Sistem kaldırma sebebini sorar (uygunsuz içerik, yanlış kategori, yasaklı ürün). Yönetici sebebi seçip onaylar; sistem ilanı gizler ve sebebi içeren bir bildirimi ilan sahibine gönderir. |
+| Alternatif akış | 4a. Kullanıcı zaten askıdaysa yönetici "Aktif et"e basar; kullanıcının ilanları tekrar görünür. 2a. Yönetici "İlanlar"ı seçer, bir ilanı bulur ve "Kaldır"a basar. Sistem kaldırma sebebini sorar (yasaklı ürün, spam veya tekrarlanan ilan, uygunsuz içerik, diğer). Yönetici sebebi seçip onaylar; sistem ilanı gizler ve sebebi içeren bir bildirimi ilan sahibine gönderir. |
 | İstisnalar | 1a. Yönetici olmayan bir hesap panele girmeye çalışırsa erişim reddedilir. 4b. Yönetici kendi hesabını askıya alamaz. 6a. Yönetici onayı iptal ederse hiçbir değişiklik yapılmaz. |
 | Son koşul | Kullanıcının ya da ilanın durumu güncellenmiş ve değişiklik hemen geçerli. |
 
@@ -375,7 +389,7 @@ Bu bölüm, 1.5'te seçilen SDG'lerden türetilen mühendislik gereksinimlerini 
 | *İlgili gereksinim* | *FR-50* |
 | *Ön koşul* | *Öğrenci giriş yapmıştır; görüntülenen ilan yayındadır.* |
 | *Tetikleyici* | *Öğrenci ilan detayını açar.* |
-| *Ana akış* | *1\. Sistem ilan bilgilerini ve kategori bilgisini alır. 2\. Öneri servisine ilan kimliğini gönderir. 3\. Servis aynı kategori ve metin benzerliğine göre aday ilanları sıralar. 4\. En çok 5 uygun, yayındaki ilan “Benzer ilanlar” bölümünde gösterilir. 5\. Öğrenci seçtiği ilanın detayını açar.* |
+| *Ana akış* | *1\. Sistem ilan bilgilerini ve kategori bilgisini alır. 2\. Öneri servisine ilanın ve aynı kategorideki yayındaki ilanların başlık ve açıklamalarını gönderir. 3\. Servis aynı kategori ve metin benzerliğine göre aday ilanları sıralar. 4\. En çok 5 uygun, yayındaki ilan “Benzer ilanlar” bölümünde gösterilir. 5\. Öğrenci seçtiği ilanın detayını açar.* |
 | *Alternatif akış* | *3a. Benzer ilan bulunamazsa boş sonuç gösterilir. 4a. Öğrenci öneri açmadan ilan detayında kalabilir.* |
 | *İstisnalar* | *2a. Servis 3 saniyede yanıt vermez veya erişilemezse öneriler gösterilmeden ilan detayı açılır (NFR-11). 3b. Yayında olmayan, aynı ilan veya kullanıcının kendi ilanı sonuçlardan çıkarılır.* |
 | *Son koşul* | *Benzer ilanlar listelenmiştir veya önerisiz durumda ilan detay sayfası kullanılabilir kalmıştır.* |
@@ -388,7 +402,7 @@ Bu bölüm, 1.5'te seçilen SDG'lerden türetilen mühendislik gereksinimlerini 
 | *İlgili gereksinim* | *FR-53, NFR-11* |
 | *Ön koşul* | *Öğrenci giriş yapmıştır; cihaz kamerasına izin verilmiştir veya galeride uygun bir görsel vardır.* |
 | *Tetikleyici* | *Öğrenci arama ekranında fotoğrafla arama seçeneğine dokunur.* |
-| *Ana akış* | *1\. Sistem kamerayla çekim veya galeriden seçim seçeneklerini gösterir. 2\. Öğrenci ürün görseli seçer. 3\. Sistem dosya türünü ve boyutunu doğrular. 4\. Görsel API üzerinden arama servisine gönderilir. 5\. Servis önceden hesaplanmış görsel özellikleriyle benzer ilanları karşılaştırır. 6\. En çok 10 yayındaki benzer ilan gösterilir. 7\. Öğrenci bir sonucu açar.* |
+| *Ana akış* | *1\. Sistem kamerayla çekim veya galeriden seçim seçeneklerini gösterir. 2\. Öğrenci ürün görseli seçer. 3\. Sistem dosya türünü ve boyutunu doğrular. 4\. API, görseli ve yayındaki ilanların kayıtlı görsel vektörlerini arama servisine gönderir. 5\. Servis önceden hesaplanmış görsel özellikleriyle benzer ilanları karşılaştırır. 6\. En çok 10 yayındaki benzer ilan gösterilir. 7\. Öğrenci bir sonucu açar.* |
 | *Alternatif akış* | *1a. Öğrenci kamera yerine galeriden görsel seçer. 6a. Eşleşme yoksa yeni arama veya metinle arama seçeneği sunulur.* |
 | *İstisnalar* | *2a. Seçim iptal edilirse arama başlamaz. 3a. Desteklenmeyen dosya veya boyutta açıklayıcı hata gösterilir. 4a. Servis 3 saniyede yanıt vermezse hata/yeniden deneme seçeneği gösterilir; diğer işlevler çalışır.* |
 | *Son koşul* | *Benzer ilan sonuçları gösterilmiştir, eşleşme bulunmadığı belirtilmiştir veya arama güvenli biçimde sonlandırılmıştır.* |
@@ -407,7 +421,7 @@ Diyagram, öğrencinin ilan oluşturma akışını öğrenci, sistem ve yapay ze
 ![exchange-offer-activity](gorseller/exchange-offer-activity.png)
 
 ***Şekil 3.4: Exchange Offer (UC-27, UC-28) activity diyagramı***  
-Diyagram, takas teklifinin gönderilmesinden ilanların "takas edildi" olarak tamamlanmasına kadar olan akışı teklif veren, sistem ve ilan sahibi kulvarlarında gösterir. Sistem, teklif verenin yayında ilanı olmadığında ya da aynı ilana bekleyen bir teklifi olduğunda teklifi reddeder. İlan sahibi teklifi kabul ettiğinde, ilgili diğer bekleyen teklifler otomatik olarak iptal edilir.
+Diyagram, takas teklifinin gönderilmesinden ilanların "takas edildi" olarak tamamlanmasına kadar olan akışı teklif veren, sistem ve ilan sahibi kulvarlarında gösterir. Sistem, teklif verenin yayında ilanı olmadığında ya da aynı ilana bekleyen bir teklifi olduğunda teklifi reddeder. İlan sahibi teklifi kabul ettiğinde aynı ilana gelen diğer bekleyen teklifler otomatik olarak reddedilir; teklif verenin aynı ilanla başka ilanlara verdiği bekleyen teklifler ise iptal edilir.
 
 # **4\. Yazılım Tasarım Dokümanı (SDD)**
 
@@ -476,42 +490,26 @@ Bu bölümde sistemin ana sınıfları ve önemli iş akışlarında bileşenler
 ![login-sequence](gorseller/login-sequence.png)  
 **Şekil 4.6: Login (FR-04) Sequence Diyagramı.** Bu diyagram, öğrencinin e-posta ve şifresiyle giriş yapma sürecinde Mobil Uygulama (`Mobile App`), NestJS API ve PostgreSQL Veritabanı arasındaki mesajlaşma sırasını göstermektedir (FR-04). Bilgiler doğrulandığında 24 saat geçerli JWT oturum anahtarı döndürülür (NFR-02); hatalı şifre durumunda `401 Unauthorized`, art arda 5 hatalı deneme aşıldığında ise `429 Too Many Requests` yanıtı ile 15 dakikalık geçici kısıtlama uygulanır (NFR-05). 
 
-## 
-
-## 
-
-## 
-
-## 
-
-## 
-
-## 
-
-## 
-
 ## **4.4 Veritabanı Tasarımı ve ER Diyagramı**
 
-![er-diagram](gorseller/er-diagram.png)
+***![er-diagram](gorseller/er-diagram.png)***
 
 ***Şekil 4.7. RECAMPUS ER diyagramı***
 
-RECAMPUS veritabanındaki temel varlıklar ve ilişkiler gösterilmiştir.
-
-## 
+Diyagram, RECAMPUS veritabanındaki temel varlıkları ve ilişkileri Chen gösterimiyle gösterir: varlıklar dikdörtgen, nitelikler elips, ilişkiler eşkenar dörtgen olarak çizilmiş ve her ilişkinin çokluğu çizgilerin üzerine yazılmıştır (1 veya N). Bir kullanıcı tek bir üniversiteye bağlıdır ve birden çok ilan oluşturabilir; her ilan bir kategoriye aittir ve bir veya daha fazla fotoğrafı vardır. Takas teklifi iki ilanı birbirine bağlar: hedef ilan ve teklif verenin önerdiği ilan. "Completed with" ilişkisi, satış veya ücretsiz ilan tamamlanırken ilan sahibinin seçtiği karşı tarafı saklar (FR-29). "Reviewed in" ilişkisi ise her değerlendirmeyi tamamlanan işlemin ilanına bağlar; böylece iki taraf birbirini yalnızca bir kez değerlendirebilir (FR-07).
 
 | Tablo / sınıf | PK, FK ve temel alanlar | Önemli kısıtlar |
 | ----- | ----- | ----- |
 | **UNIVERSITIES (University)** | PK: id name, email\_domain, city | email\_domain benzersiz olmalıdır; kullanıcı e-postasının üniversite alan adıyla eşleşmesini sağlar. |
 | **USERS (User)** | PK: id FK: university\_id → UNIVERSITIES.id email, password\_hash, full\_name, faculty, department, profile\_photo, role, account\_status, email\_verified | email benzersiz olmalıdır ve üniversite alan adı doğrulanmalıdır. role: student/admin; account\_status: active/suspended. |
 | **CATEGORIES (Category)** | PK: id name | Kategori adı benzersiz olmalıdır (FR-33). |
-| **LISTINGS (Listing)** | PK: id FK: user\_id → USERS.id; category\_id → CATEGORIES.id title, description, listing\_type, status, product\_condition, price, course\_name, faculty, department, meeting\_place, is\_urgent, urgent\_until, created\_at | listing\_type: sale/exchange/free/wanted. status: active/sold/exchanged/given/found/removed; “aranıyor” ilanı bulunduğunda found olur. Fiyat yalnızca sale için zorunludur. meeting\_place isteğe bağlı, en çok 100 karakterlik serbest metindir. Acil süre 1, 3 veya 7 gündür. |
-| **LISTING\_IMAGES (ListingImage)** | PK: id FK: listing\_id → LISTINGS.id image\_path | Normal ilanlarda 1–5 fotoğraf; wanted ilanında fotoğraf isteğe bağlıdır. JPG/PNG, fotoğraf başına en çok 5 MB; ilk fotoğraf kapak olur (FR-21). |
+| **LISTINGS (Listing)** | PK: id FK: user\_id → USERS.id; category\_id → CATEGORIES.id; completed\_with\_user\_id → USERS.id (isteğe bağlı) title, description, listing\_type, status, product\_condition, price, course\_name, faculty, department, meeting\_place, is\_urgent, urgent\_until, created\_at | listing\_type: sale/exchange/free/wanted. status: active/sold/exchanged/given/found/removed/deleted; “aranıyor” ilanı bulunduğunda found olur. Fiyat yalnızca sale için zorunludur. meeting\_place isteğe bağlı, en çok 100 karakterlik serbest metindir. Acil süre 1, 3 veya 7 gündür. Silinen ilan "deleted" durumuyla tabloda kalır; böylece ilana ait teklifler, sohbetler ve değerlendirmeler geçerliliğini korur. Tamamlanan ilanlar silinemez, bu yüzden sayaçlar değişmez (FR-22, FR-51). completed\_with\_user\_id, satış veya ücretsiz ilan tamamlanırken ilan sahibinin seçtiği karşı tarafı saklar. Takasta karşı tarafı kabul edilen teklif belirler (FR-29). |
+| **LISTING\_IMAGES (ListingImage)** | PK: id FK: listing\_id → LISTINGS.id image\_path, image\_vector | Normal ilanlarda 1–5 fotoğraf; wanted ilanında fotoğraf isteğe bağlıdır. JPG/PNG, fotoğraf başına en çok 5 MB; ilk fotoğraf kapak olur (FR-21). image\_vector, fotoğraf yüklendiğinde yapay zekâ servisi tarafından hesaplanır ve fotoğrafla aramada kullanılır (FR-53); servis yanıt vermezse boş kalır. |
 | **FAVORITES (Favorite)** | PK: id FK: user\_id → USERS.id; listing\_id → LISTINGS.id | Aynı kullanıcı-ilan çifti bir kez tutulur. Kullanıcı kendi ilanını favorileyemez; silinen veya tamamlanan ilan favorilerden çıkar (FR-26). |
 | **CONVERSATIONS (Conversation)** | PK: id FK: listing\_id → LISTINGS.id; buyer\_id, seller\_id → USERS.id | Sohbet bir ilan ve iki kullanıcı arasındadır. Kendi ilanına mesaj gönderilemez; aynı ilan için mevcut sohbet yeniden kullanılır (FR-06). |
-| **MESSAGES (Message)** | PK: id FK: conversation\_id → CONVERSATIONS.id; sender\_id → USERS.id message\_text, created\_at | Boş mesaj kaydedilmez; mesaj gönderen ve zaman damgası ile saklanır (FR-06). |
-| **EXCHANGE\_OFFERS (ExchangeOffer)** | PK: id FK: listing\_id → hedef LISTINGS.id; offered\_listing\_id → önerilen LISTINGS.id; offerer\_id → USERS.id status, created\_at | status: pending/accepted/rejected/cancelled. Hedef ilan aktif bir takas ilanı olmalıdır; aynı hedef ilana ikinci bekleyen teklif gönderilemez (FR-27–28). |
-| **REVIEWS (Review)** | PK: id FK: reviewer\_id, reviewee\_id → USERS.id rating, comment | Yalnızca tamamlanmış satış, takas veya ücretsiz verme için değerlendirme yapılır. rating zorunlu ve 1–5; comment isteğe bağlıdır. Aynı işlem için bir kez değerlendirme yapılır (FR-07). |
+| **MESSAGES (Message)** | PK: id FK: conversation\_id → CONVERSATIONS.id; sender\_id → USERS.id message\_text, is\_read, created\_at | Boş mesaj kaydedilmez; mesaj gönderen ve zaman damgası ile saklanır (FR-06). is\_read alanı alıcı sohbeti açtığında true olur; Messages ekranındaki okunmamış mesaj göstergesi bu alandan hesaplanır. |
+| **EXCHANGE\_OFFERS (ExchangeOffer)** | PK: id FK: listing\_id → hedef LISTINGS.id; offered\_listing\_id → önerilen LISTINGS.id; offerer\_id → USERS.id status, created\_at | status: pending/accepted/rejected/cancelled. Hedef ilan aktif bir takas ilanı olmalıdır; aynı hedef ilana ikinci bekleyen teklif gönderilemez (FR-27–28). Bir teklif kabul edilmiş durumdayken iki ilanı da yeni teklif alamaz ve yeni tekliflerde kullanılamaz (FR-28). |
+| **REVIEWS (Review)** | PK: id FK: listing\_id → LISTINGS.id; reviewer\_id, reviewee\_id → USERS.id rating, comment | Yalnızca tamamlanmış satış, takas veya ücretsiz verme için değerlendirme yapılır. Değerlendiren ve değerlendirilen, o işlemin iki tarafı olmalıdır (FR-29). rating zorunlu ve 1–5; comment isteğe bağlıdır. Aynı kullanıcı aynı ilan için yalnızca bir kez değerlendirme yapabilir; (reviewer\_id, listing\_id) çifti benzersizdir (FR-07). |
 | **NOTIFICATIONS (Notification)** | PK: id FK: user\_id → USERS.id notification\_type, message, is\_read, created\_at | Yeni mesaj, teklif, teklif/durum değişikliği veya yönetici işlemi için uygulama içi bildirim saklanır; kullanıcı bildirimi okundu olarak işaretleyebilir (FR-08). |
 
 ## **Tablo 4.1: ER diyagramını tamamlayan tablo alanları ve kısıtlar**
@@ -524,9 +522,9 @@ Tablo 4.1, ER diyagramını tamamlar. ER sütun adları snake\_case, class diagr
 
 | Özellik | Yöntem |
 | :---- | :---- |
-| Benzer ilan önerisi | İlan başlığı ve açıklaması TF-IDF ile vektöre çevrilir. Sistem cosine similarity ile aynı kategorideki en benzer, yayındaki ilanları sıralar. |
-| Otomatik kategori önerisi | İlan başlığı kategori adları ve anahtar kelimelerle eşleştirilir. En uygun kategori önerilir; öğrenci kabul edebilir veya başka kategori seçebilir. |
-| Fotoğrafla ürün arama | Fotoğraf, önceden eğitilmiş bir CNN (ör. ResNet) ile özellik vektörüne çevrilir ve ilan görsellerinin vektörleriyle cosine similarity kullanılarak karşılaştırılır. Modeli yeniden eğitmek gerekmez. |
+| Benzer ilan önerisi | İlan başlığı ve açıklaması TF-IDF \[8\] ile vektöre çevrilir. Sistem cosine similarity \[9\] ile aynı kategorideki en benzer, yayındaki ilanları sıralar. |
+| Otomatik kategori önerisi | İlan başlığı kategori adlarıyla eşleştirilir. En uygun kategori önerilir; öğrenci kabul edebilir veya başka kategori seçebilir. |
+| Fotoğrafla ürün arama | Fotoğraf, önceden eğitilmiş bir CNN (ör. ResNet \[10\]) ile özellik vektörüne çevrilir ve ilan görsellerinin vektörleriyle cosine similarity kullanılarak karşılaştırılır. Modeli yeniden eğitmek gerekmez. |
 
 Yapay zekâ servisi çalışmadığında temel uygulama işlevleri çalışmaya devam eder (NFR-11).
 
@@ -551,13 +549,13 @@ Mobil uygulama sunucuyla yalnızca aşağıdaki REST endpoint'leri üzerinden ha
 | Users | GET | /users/:id | Başka kullanıcının profili: ad, üniversite, bölüm, puan, sayaçlar; e-posta yok | Yes | FR-05, FR-07, NFR-06 |
 | Users | GET | /users/me/listings?status= | Kullanıcının kendi ilanları | Yes | FR-27, FR-29 |
 | Users | GET | /users/me/favorites | Favori ilanlar | Yes | FR-26 |
-| Users | POST | /reviews | Tamamlanan işlem için puan ve yorum verir | Yes | FR-07 |
+| Users | POST | /reviews | Tamamlanan işlem için puan ve yorum verir; yalnızca işlemin iki tarafı birbirini değerlendirebilir | Yes | FR-07 |
 | Listings | GET | /listings | İlanları filtreyle listeler (tür, kategori, fiyat, durum, üniversite (birden fazla seçilebilir), ders, fakülte, acil, sayfa) | Yes | FR-23, FR-24, FR-25, FR-34, FR-35 |
 | Listings | GET | /listings/:id | İlan detayı | Yes | FR-23 |
 | Listings | POST | /listings | Yeni ilan oluşturur (1–5 fotoğraf) | Yes | FR-20, FR-21, FR-30, FR-35 |
 | Listings | PATCH | /listings/:id | İlanı düzenler (yalnızca sahibi) | Yes | FR-22 |
 | Listings | DELETE | /listings/:id | İlanı siler, bekleyen teklifleri iptal eder | Yes | FR-22 |
-| Listings | PATCH | /listings/:id/status | İlanı tamamlar: sold / exchanged / given / found | Yes | FR-29 |
+| Listings | PATCH | /listings/:id/status | İlanı tamamlar: sold / exchanged / given / found; satış veya ücretsiz ilanda istek karşı tarafı da içerir | Yes | FR-29 |
 | Listings | POST / DELETE | /listings/:id/favorite | Favoriye ekler / çıkarır | Yes | FR-26 |
 | Listings | GET | /categories | Kategori listesi | Yes | FR-20, FR-24 |
 | Exchange | POST | /exchange-offers | Takas teklifi gönderir (status: pending) | Yes | FR-27 |
@@ -588,11 +586,12 @@ Aşağıdaki servislere yalnızca API erişir; mobil uygulama bu servislere doğ
 | API → AI Service | POST | /similar-listings | Benzer ilanların kimlikleri | FR-50 |
 | API → AI Service | POST | /search-image | Fotoğrafa en benzer ilanların kimlikleri | FR-53 |
 | API → Email Service | SMTP (Nodemailer) | — | 6 haneli doğrulama kodu e-postası | FR-03 |
+| API → AI Service | POST | /image-vector | Yüklenen ilan fotoğrafının görsel vektörü | FR-53 |
 
 ### **Örnek 1: Giriş (POST /auth/login)**
 
 `// Request`  
-`{ "email": "ayse.yilmaz@ogr.antalya.edu.tr", "password": "********" }`
+`{ "email": "ayse.yilmaz@std.antalya.edu.tr", "password": "********" }`
 
 `// 200 OK`  
 `{`  
@@ -628,7 +627,7 @@ Bu bölüm, 2.3'teki güvenlik, güvenilirlik ve performans gereksinimlerinin ha
 ### **Güvenlik**
 
 * **Şifre saklama:** Kayıt sırasında Auth modülü şifreyi hash'ler ve yalnızca hash'i User.passwordHash alanına yazar. Kullanıcı bilgisi API yanıtına dönüştürülürken bu alan çıkarılır; böylece hash bile istemciye gönderilmez (NFR-01).  
-* **Token kontrolü:** 4.6'da kimlik doğrulama gerektiren tüm endpoint'ler bir JWT guard'ından geçer. Token kullanıcının kimliğini ve rolünü taşır. Guard token'ı doğruladıktan sonra kullanıcıyı isteğe ekler; servisler kullanıcı bilgisini oradan alır (NFR-02, MK-03).  
+* **Token kontrolü:** 4.6'da kimlik doğrulama gerektiren tüm endpoint'ler bir JWT guard'ından geçer. Token kullanıcının kimliğini ve rolünü taşır. Guard token'ı doğruladıktan sonra hesabın durumunu veritabanından kontrol eder ve askıya alınmış hesaplardan gelen istekleri 401 hatasıyla reddeder; böylece askıya alma hemen geçerli olur (FR-32). Ardından kullanıcıyı isteğe ekler; servisler kullanıcı bilgisini oradan alır (NFR-02, MK-03).  
 * **Rol ve sahiplik kontrolü:** Yönetici endpoint'leri /admin altında toplanır ve bir rol guard'ı ile yalnızca admin rolüne açılır. İlan düzenleme ve silme gibi işlemlerde Listings modülü, ilanın sahibini isteği yapan kullanıcıyla karşılaştırır (NFR-03, FR-22).  
 * **Girdi doğrulama:** Her endpoint'in istek gövdesi bir DTO sınıfıyla tanımlanır. Global doğrulama katmanı tanımsız alanları atar ve kuralları uygular; hatalı istek servise ulaşmadan reddedilir. Veritabanı erişimi TypeORM üzerinden parametreli sorgularla yapılır (NFR-04).  
 * **Deneme sınırı:** Hatalı giriş ve doğrulama kodu denemelerinin sayısı ile kilit bitiş zamanı, doğrulama koduyla birlikte Auth modülünde, API'nin belleğinde e-posta adresine göre tutulur. Sistem tek bir sunucuda çalıştığı için bu yeterlidir (MK-05); sunucu yeniden başlarsa kullanıcı yeni kod ister (FR-03). Kilit süresince gelen giriş isteği, şifre kontrol edilmeden reddedilir (NFR-05).
@@ -669,7 +668,7 @@ Kullanıcı anahtar kelimeyle arama yapar; uygulanan filtreler sonuçların üst
 
 ![wf-4-my-listings-exchange](gorseller/wf-4-my-listings-exchange.png)  
 Şekil 5.4: İlanlarım, takas teklifi gönderme ve gelen teklifler  
-"My listings" ekranında her ilanın türüne uygun bir tamamlama butonu bulunur: Mark as Sold, Mark as Exchanged, Mark as Found veya Mark as Given (FR-29). Kullanıcı takas teklifi gönderirken kendi aktif ilanlarından birini seçer (FR-27). Gelen teklifler kabul veya reddedilebilir; bir teklif kabul edildiğinde aynı ilana gelen diğer bekleyen teklifler otomatik olarak reddedilir (FR-28). Gönderilen bekleyen teklifler "Sent" sekmesinden iptal edilebilir.
+"My listings" ekranında her ilanın türüne uygun bir tamamlama butonu bulunur: Mark as Sold, Mark as Exchanged, Mark as Found veya Mark as Given (FR-29). Kullanıcı takas teklifi gönderirken kendi aktif ilanlarından birini seçer (FR-27). Gelen teklifler kabul veya reddedilebilir; bir teklif kabul edildiğinde aynı ilana gelen diğer bekleyen teklifler otomatik olarak reddedilir (FR-28). Gönderilen bekleyen teklifler "Sent" sekmesinden iptal edilebilir. Kabul edilmiş bir teklifi, takas tamamlanana kadar iki taraf da iptal edebilir (FR-28).
 
 ![wf-5-admin](gorseller/wf-5-admin.png)  
 Şekil 5.5: Yönetici paneli: kullanıcılar, ilan kaldırma ve kategoriler  
@@ -679,19 +678,19 @@ Yönetici paneli, admin rolündeki kullanıcıya Profile ekranından açılır (
 
 **Şekil 5.6:** Kimlik doğrulama ve kayıt süreci tel kafes (wireframe) tasarımları: *Log in* (Giriş Yap), *Sign up* (Kayıt Ol) ve *Verify email* (E-posta Doğrula) ekranları.
 
-Şekil 5.6, platforma erişimi yalnızca doğrulanmış üniversite öğrencileriyle sınırlandırmak amacıyla tasarlanan kimlik doğrulama ve kayıt akışını göstermektedir (**FR-01**–**FR-04**). *Log in* ekranı, kurumsal e-posta adresi ve parola ile oturum açma işlemini sağlar (**FR-04**). *Sign up* ekranı; kullanıcının ad-soyad bilgisini, desteklenen üniversitelere ait e-posta adresini (FR-02), fakülte ve bölüm seçimlerini (FR-01) ve açık KVKK Aydınlatma Metni onayını (**NFR-06**) toplar. Kayıt işleminin ardından *Verify email* ekranı, kurumsal e-posta adresine gönderilen ve belirli bir süre geçerli olan 6 haneli tek kullanımlık doğrulama kodu aracılığıyla hesap sahipliğini doğrular (**FR-03**).
+Şekil 5.6, platforma erişimi yalnızca üniversite e-postası doğrulanmış kullanıcılarla sınırlandırmak amacıyla tasarlanan kimlik doğrulama ve kayıt akışını göstermektedir (**FR-01**–**FR-04**). *Log in* ekranı, kurumsal e-posta adresi ve parola ile oturum açma işlemini sağlar (**FR-04**). *Sign up* ekranı; kullanıcının ad-soyad bilgisini, desteklenen üniversitelere ait e-posta adresini (FR-02), fakülte ve bölüm seçimlerini (FR-01) ve açık KVKK Aydınlatma Metni onayını (**NFR-06**) toplar. Kayıt işleminin ardından *Verify email* ekranı, kurumsal e-posta adresine gönderilen ve belirli bir süre geçerli olan 6 haneli tek kullanımlık doğrulama kodu aracılığıyla hesap sahipliğini doğrular (**FR-03**).
 
 ![wf-7-profile](gorseller/wf-7-profile.png)
 
 **Şekil 5.7:** Kullanıcı profili yönetimi tel kafes tasarımları: *Profile* (Profil) ve *Edit Profile* (Profili Düzenle) ekranları.
 
-Şekil 5.7, kullanıcı profili yönetimi gereksinimlerini karşılayan arayüz görünümlerini sunmaktadır (**FR-05**). *Profile* ekranında öğrencinin akademik birim bilgisi, doğrulanmış üniversite öğrencisi rozeti ve aktif ilanlar ile tamamlanan takasları birbirinden ayıran sekmeli yapı yer almaktadır. *Edit Profile* ekranı ise kullanıcıların profil fotoğrafını, görünen adını ve kampüs/yurt notunu güncellemesine olanak tanırken; kampüs içi güven bütünlüğünü korumak amacıyla doğrulanan kurumsal bilgileri (üniversite e-postası, fakülte ve bölüm) salt okunur (değiştirilemez) olarak kilitli tutar.
+Şekil 5.7, kullanıcı profili yönetimi gereksinimlerini karşılayan arayüz görünümlerini sunmaktadır (**FR-05**). *Profile ekranında öğrencinin bölüm bilgisi, doğrulanmış üniversite öğrencisi rozeti, ortalama puan ve yorum sayısı (FR-07), satılan, takas edilen ve ücretsiz verilen ürün sayaçları (FR-51) ile aktif ilanlar ve tamamlanan ilanları birbirinden ayıran sekmeli yapı yer almaktadır.* *Edit Profile* ekranında kullanıcı profil fotoğrafını ve sistemde tanımlı listeden fakülte ve bölüm bilgisini güncelleyebilir. Üniversite e-postası ve üniversite bilgisi kayıt sırasında doğrulandığı için salt okunurdur ve değiştirilemez.
 
 ![wf-8-messaging-notifications](gorseller/wf-8-messaging-notifications.png)
 
 **Şekil 5.8:** Uygulama içi mesajlaşma ve bildirim tel kafes tasarımları: *Messages* (Mesajlar), *Chat* (Sohbet) ve *Notifications* (Bildirimler) ekranları.
 
-Şekil 5.8, uygulama içi iletişim ve uyarı arayüzlerini göstermektedir (**FR-06**, **FR-08**). *Messages* ekranı, alıcı ve satıcı arasındaki aktif sohbetleri son mesaj önizlemeleri, zaman damgaları ve okunmamış mesaj göstergeleriyle listeler (**FR-06**). Bir sohbet dizisi seçildiğinde açılan *Chat* ekranı, öğrencilerin kampüs içi buluşma planlarken işlem bağlamını kaybetmemesi için ilgili ilanın özet şeridini sohbetin üst kısmına sabitler (**FR-06**). Son olarak *Notifications* ekranı; gelen yeni mesajlar, takas teklifi güncellemeleri ve hesap doğrulama adımlarına ilişkin anlık bildirimleri tek merkezde toplar (**FR-08**).
+Şekil 5.8, uygulama içi iletişim ve uyarı arayüzlerini göstermektedir (**FR-06**, **FR-08**). *Messages* ekranı, alıcı ve satıcı arasındaki aktif sohbetleri son mesaj önizlemeleri, zaman damgaları ve okunmamış mesaj göstergeleriyle listeler (**FR-06**). Bir sohbet dizisi seçildiğinde açılan *Chat* ekranı, öğrencilerin kampüs içi buluşma planlarken işlem bağlamını kaybetmemesi için ilgili ilanın özet şeridini sohbetin üst kısmına sabitler (**FR-06**). Son olarak *Notifications* ekranı; gelen yeni mesajlar, takas teklifi güncellemeleri ve yönetici tarafından kaldırılan ilanlarla ilgili bildirimleri okunma durumlarıyla birlikte listeler (**FR-08**).
 
 ## **5.2 Navigasyon Yapısı (Şevval)**
 
@@ -734,9 +733,9 @@ Aşağıdaki test case'ler FR-01–08 için 2.2'deki kabul kriterlerinden türet
 
 | Test ID | Related FR | Description | Preconditions | Steps | Expected result |
 | :---- | :---- | :---- | :---- | :---- | :---- |
-| **TC-01-01** | FR-01 | Geçerli bilgilerle kayıt olma | Kullanıcı kayıt ekranında | 1\. Ad-soyad, geçerli üniversite e-postası, fakülte, bölüm ve 8 karakterli şifre gir. 2\. KVKK onay kutusunu işaretle ve "Sign Up"a dokun. | Hesap "doğrulanmamış" durumda kaydedilir, şifre bcrypt ile hash'lenir ve doğrulama kodu ekranı açılır. |
+| **TC-01-01** | FR-01 | Geçerli bilgilerle kayıt olma | Kullanıcı kayıt ekranında | 1\. Ad-soyad, geçerli üniversite e-postası, fakülte, bölüm ve 8 karakterli şifre gir. 2\. KVKK aydınlatma metninin okunduğunu belirten kutuyu işaretle ve "Sign Up"a dokun. | Hesap "doğrulanmamış" durumda kaydedilir, şifre bcrypt ile hash'lenir ve doğrulama kodu ekranı açılır. |
 | **TC-01-02** | FR-01 | Eksik alan veya kısa şifreyle kayıt olmaya çalışma | Kullanıcı kayıt ekranında | 1\. Ad-soyadı boş bırak ve şifreye 5 karakter gir. 2\. "Sign Up"a dokun. | Kayıt reddedilir, eksik ve hatalı alanlar işaretlenir ve İngilizce uyarı mesajı gösterilir. |
-| **TC-01-03** | FR-01 | Sistemde kayıtlı e-posta ile tekrar kayıt olma | ayse@ogr.antalya.edu.tr adresi sistemde kayıtlı | 1\. Aynı e-posta adresiyle kayıt formunu doldur. 2\. "Sign Up"a dokun. | Kayıt reddedilir, e-postanın kayıtlı olduğunu belirten İngilizce hata mesajı gösterilir ve giriş ekranına yönlendirme sunulur. |
+| **TC-01-03** | FR-01 | Sistemde kayıtlı e-posta ile tekrar kayıt olma | ayse@std.antalya.edu.tr adresi sistemde kayıtlı | 1\. Aynı e-posta adresiyle kayıt formunu doldur. 2\. "Sign Up"a dokun. | Kayıt reddedilir, e-postanın kayıtlı olduğunu belirten İngilizce hata mesajı gösterilir ve giriş ekranına yönlendirme sunulur. |
 | **TC-02-01** | FR-02 | Desteklenen üniversite alan adıyla kayıt olma | Akdeniz Üniversitesi alan adı veritabanında kayıtlı | 1\. @ogr.akdeniz.edu.tr uzantılı e-posta ile kayıt ol. | E-posta alan adı doğrulanır ve kullanıcının üniversite ile şehir bilgisi otomatik atanır. |
 | **TC-02-02** | FR-02 | Genel e-posta sağlayıcısıyla kayıt olmaya çalışma | Kullanıcı kayıt ekranında | 1\. ogrenci@gmail.com adresiyle kayıt formunu gönder. | Kayıt reddedilir ve geçerli bir üniversite e-postası girilmesi gerektiğini belirten İngilizce hata mesajı gösterilir. |
 | **TC-03-01** | FR-03 | Geçerli 6 haneli doğrulama koduyla hesabı etkinleştirme | Kullanıcı kayıt olmuş ve 10 dakika dolmamış | 1\. E-postaya gelen 6 haneli kodu gir. 2\. "Verify"a dokun. | Hesap "aktif" duruma geçer, JWT token üretilir ve kullanıcı ana sayfaya yönlendirilir. |
@@ -782,12 +781,12 @@ Aşağıdaki test case'ler FR-20–35 için 2.2'deki kabul kriterlerinden türet
 | TC-28-01 | FR-28 | Takas teklifini kabul etme | B'nin takas ilanına A ve C'den "beklemede" teklifler var | 1\. B gelen teklifler listesini açar. 2\. A'nın teklifini kabul eder. | A'nın teklifi "kabul edildi", C'nin teklifi otomatik olarak "reddedildi" olur. A ve C bildirim alır. |
 | TC-28-02 | FR-28 | Kabul edilen teklifte önerilen ilanın diğer tekliflerinin iptali | A, aynı ilanını hem B'nin hem D'nin takas ilanına teklif etmiş; iki teklif de "beklemede" | 1\. B, A'nın teklifini kabul eder. 2\. D gelen teklifler listesini açar. | A'nın D'ye verdiği teklif otomatik olarak "iptal edildi" olur ve D bildirim alır. |
 | TC-28-03 | FR-28 | Takas teklifini reddetme | B'nin ilanına A'dan "beklemede" teklif var | 1\. B teklifi reddeder. | Teklif "reddedildi" olur ve A bildirim alır. |
-| TC-28-04 | FR-28 | Teklif sahibinin teklifi iptal etmesi | A'nın biri "beklemede", biri "kabul edildi" durumunda iki teklifi var | 1\. A giden teklifler listesini açar. 2\. Bekleyen teklifi iptal eder. 3\. Kabul edilmiş teklifi açar. | Bekleyen teklif "iptal edildi" olur ve ilan sahibi bildirim alır. Kabul edilmiş teklifte iptal seçeneği görünmez. |
-| TC-29-01 | FR-29 | Satış ilanını tamamlama | Öğrencinin yayında bir satış ilanı var | 1\. İlan detayında "Mark as Sold"a dokun. | İlan "satıldı" olur; listede ve aramada görünmez. Sahibinin profilinde "tamamlandı" olarak kalır ve "Edit" butonu görünmez. |
+| TC-28-04 | FR-28 | Bekleyen ve kabul edilmiş teklifi iptal etme | A'nın biri "beklemede", biri "kabul edildi" durumunda iki teklifi var | 1\. A giden teklifler listesini açar. 2\. Bekleyen teklifi iptal eder. 3\. Kabul edilmiş teklifi iptal eder. | Bekleyen teklif "iptal edildi" olur ve ilan sahibi bildirim alır. Kabul edilmiş teklif de "iptal edildi" olur, karşı taraf bildirim alır ve iki ilan da yeniden yeni tekliflere açılır. |
+| TC-29-01 | FR-29 | Satış ilanını tamamlama | Öğrencinin yayında bir satış ilanı var ve başka bir öğrenci bu ilan hakkında mesaj göndermiş | 1\. İlan detayında "Mark as Sold"a dokun. 2\. Karşı taraf olarak bu öğrenciyi seç. | İlan "satıldı" olur; listede ve aramada görünmez. Sahibinin profilinde "tamamlandı" olarak kalır ve "Edit" butonu görünmez. Seçilen öğrenci karşı taraf olarak kaydedilir. |
 | TC-29-02 | FR-29 | Kabul edilmiş takası tamamlama | A ile B arasında "kabul edildi" durumunda bir takas teklifi var | 1\. B, takas ilanında "Mark as Exchanged"e dokunur. | Hem B'nin ilanı hem de A'nın önerdiği ilan "takas edildi" olur. |
 | TC-29-03 | FR-29 | "Aranıyor" ilanını tamamlama | Öğrencinin yayında bir "aranıyor" ilanı var | 1\. İlan detayında "Mark as Found"a dokun. | İlan "bulundu" olur ve listeden kalkar. Buton adı ilan türüne göre değişir (ücretsiz ilanda "Mark as Given"). |
 | TC-30-01 | FR-30 | Buluşma yeri girme | Öğrenci ilan formunda | 1\. Buluşma yeri alanına 120 karakterlik bir metin yapıştırmaya çalış. 2\. "Engineering cafeteria" yaz ve ilanı yayınla. 3\. İlan detayını aç. | Alan en fazla 100 karakter kabul eder. Yazılan buluşma yeri ilan detayında görünür. |
-| TC-32-01 | FR-32 | Kullanıcıyı askıya alma | Yönetici giriş yapmış; öğrenci A'nın yayında ilanları var | 1\. Admin → Users ekranında A'yı bul. 2\. "Suspend"e dokun ve onayla. 3\. A ile giriş yapmayı dene. | A listede "askıda" görünür, ilanları listede görünmez ve girişi engellenir. |
+| TC-32-01 | FR-32 | Kullanıcıyı askıya alma | Yönetici giriş yapmış; öğrenci A'nın yayında ilanları var ve oturumu açık | 1\. Admin → Users ekranında A'yı bul. 2\. "Suspend"e dokun ve onayla. 3\. A ile giriş yapmayı dene. 4\. A'nın askıya alınmadan önce aldığı token ile GET /users/me isteği gönder. | A listede "askıda" görünür, ilanları listede görünmez ve girişi engellenir. Eski token ile gönderilen istek 401 hatasıyla reddedilir. |
 | TC-32-02 | FR-32 | İlanı sebep belirterek kaldırma | Yönetici giriş yapmış | 1\. Admin → Listings ekranında bir ilan seç. 2\. "Remove"a dokun, sebep olarak "Prohibited item" seç ve onayla. | İlan listede görünmez; ilan sahibine sebebi içeren bir bildirim gider. |
 | TC-32-03 | FR-32 | Öğrenci hesabının yönetici ekranlarına erişememesi | Öğrenci rolünde bir hesapla giriş yapılmış | 1\. Uygulama menülerini kontrol et. | Admin menüsü görünmez; yönetici ekranlarına erişilemez (API tarafı NFR-03 testinde doğrulanır). |
 | TC-32-04 | FR-32 | Yöneticinin kendi hesabını askıya almaya çalışması | Yönetici giriş yapmış | 1\. Admin → Users ekranında kendi hesabını aç. | "Suspend" seçeneği görünmez ya da işlem reddedilir; hesap aktif kalır. |
@@ -824,16 +823,22 @@ Aşağıdaki test case'ler NFR-01–16 için 2.3'teki kabul kriterlerinden (öl�
 | TC-NFR15-01 | NFR-15 | Sistemin maliyetinin sıfır olması | 7.1'deki teknoloji listesi | 1\. Her teknoloji ve servisin lisans ve ücret durumunu kontrol et. | Hepsi ücretsizdir; toplam maliyet 0 TL'dir. |
 | TC-NFR16-01 | NFR-16 | Arayüz metinlerinin tamamının İngilizce olması | Uygulama kurulu | 1\. Kontrol listesiyle tüm ekranları ve hata durumlarını gez. | Hiç Türkçe metin bulunmaz. |
 
-### **Benzer İlan Önerisi ve Fotoğrafla Arama (Ada)**
+### **Yapay zekâ ve sürdürülebilirlik (Ada)**
 
 | Test ID | Gereksinim | Açıklama | Ön koşul | Adımlar | Beklenen sonuç |
 | ----- | ----- | ----- | ----- | ----- | ----- |
 | TC-50-01 | FR-50 | Benzer ilan önerilerini görüntüleme | Kullanıcı giriş yapmıştır; sistemde aynı veya benzer kategoride yayımlanmış ilanlar vardır. | 1\. Bir ilanı aç. 2\. Benzer ilanlar bölümünü görüntüle. | İlanla benzer yayımlanmış ilanlar listelenir; mevcut ilan öneri listesinde yer almaz. |
 | TC-50-02 | FR-50 | Benzer ilan bulunmaması | Kullanıcı giriş yapmıştır; seçilen ilanla eşleşen başka yayımlanmış ilan yoktur. | 1\. İlanı aç. 2\. Benzer ilanlar bölümünü görüntüle. | Uygun ilan yok durumu gösterilir; uygulamanın diğer işlevleri çalışmaya devam eder. |
+| TC-51-01 | FR-51 | Sayaçların yalnızca tamamlanan işlemleri sayması | Test verisinde 3 satış ve 1 ücretsiz verme ilanı tamamlanmıştır; 1 takas teklifi iptal edilmiş, 1 takas teklifi beklemededir. | 1\. GET /stats/sustainability isteği gönder. 2\. Tamamlanmış satış ilanlarından birini tekrar tamamlamayı dene. 3\. İsteği tekrar gönder. | Sayaçlar 3 satış, 0 takas ve 1 ücretsiz verme gösterir; iptal edilen ve bekleyen teklifler sayılmaz. Tamamlanmış ilan ikinci kez tamamlanamaz ve sayaçlar değişmez. |
+| TC-51-02 | FR-51 | Sayaçların profilde ve platform genelinde gösterilmesi | A kullanıcısının 2 satış ve 1 takas işlemi tamamlanmıştır. | 1\. A'nın profilini aç. 2\. Uygulamadaki sürdürülebilirlik ekranını aç. | Profilde A'nın sayaçları (2 satış, 1 takas, 0 ücretsiz verme) görünür. Platform ekranında /stats/sustainability yanıtındaki toplamlar görünür ve takas bu toplamda 2 ürün olarak sayılır; tahmini CO₂ veya atık değeri gösterilmez. |
 | TC-52-01 | FR-52 | İlan başlığına göre kategori önerme | Kullanıcı ilan oluşturma ekranındadır; başlık girmek için gerekli alan açıktır. | 1\. Anlamlı bir ilan başlığı gir. 2\. Kategori önerisini iste. | Sistem başlığa uygun bir kategori önerir; kullanıcı öneriyi seçebilir veya kategoriyi elle belirleyebilir. |
 | TC-52-02 | FR-52 | Kategori önerisi üretilememesi | Kullanıcı ilan oluşturma ekranındadır; AI servisi yanıt vermiyordur veya uygun öneri üretemiyordur. | 1\. Bir başlık gir. 2\. Kategori önerisini iste. | İstek 3 saniyeyi aşarsa öneri olmadan devam edilir ve kullanıcı kategoriyi elle seçebilir. |
 | TC-53-01 | FR-53 | Fotoğrafla ilan arama | Sistemde yayımlanmış ilan fotoğrafları vardır; kullanıcı arama ekranındadır. | 1\. Bir ürün fotoğrafı yükle. 2\. Fotoğrafla aramayı başlat. | Yüklenen fotoğrafa görsel olarak benzeyen yayımlanmış ilanlar sonuçlarda gösterilir. |
 | TC-53-02 | FR-53 | Fotoğrafla eşleşme bulunamaması | Kullanıcı arama ekranındadır; yükleyebileceği geçerli bir fotoğrafı vardır ancak benzer ilan yoktur. | 1\. Fotoğrafı yükle. 2\. Fotoğrafla aramayı başlat. | Sonuç bulunamadığı belirtilir; kullanıcı metinle arama seçeneğini kullanabilir. |
+| TC-SR01-01 | SR-01 | Dört ilan türünün aynı kart yapısını kullanması | Her türden birer yayında ilan var | 1\. İlan formunu aç ve tür seçeneklerini kontrol et. 2\. Ana sayfayı aç ve dört kartı karşılaştır. 3\. Sırayla her türe göre filtrele. | Dört tür de seçilebilir. Kartlar aynı yapıdadır ve her tür ayrı ayrı listelenebilir. |
+| TC-SR04-01 | SR-04 | Kargo seçeneğinin bulunmaması ve yalnızca Antalya'daki üniversiteler | Beş üniversitenin her birinde yayında ilan var | 1\. İlan formunu, detay sayfasını ve tamamlama adımını kontrol et. 2\. Listedeki her ilanın üniversitesini kontrol et. | Kargo seçeneği görünmez. Her ilan beş üniversiteden birine aittir. |
+| TC-SR05-01 | SR-05 | Fotoğrafların cihazda küçültülüp sıkıştırılması | Uzun kenarı 1280 pikselden büyük, yaklaşık 5 MB'lık bir JPG fotoğraf | 1\. Bu fotoğrafla ilan oluştur. 2\. uploads klasörüne kaydedilen dosyayı aç, piksel ölçüsünü ve boyutunu kontrol et. | Uzun kenar en fazla 1280 piksel, dosya en fazla 1 MB'tır. |
+| TC-SR06-01 | SR-06 | Ödeme istenmemesi | Yayında ilanları olan iki öğrenci | 1\. İlan yayınla. 2\. Takas teklifi gönder ve kabul et. 3\. Mesaj gönder. 4\. Bir ilanı tamamla. | Hiçbir adımda komisyon, ilan ücreti, öne çıkarma ücreti veya ödeme ekranı görünmez. |
 
 ## 
 
@@ -845,13 +850,63 @@ Aşağıdaki test case'ler NFR-01–16 için 2.3'teki kabul kriterlerinden (öl�
 
 | Gereksinim | İlgili FR/NFR | Tasarım bileşeni / API | 6.2’deki test case’ler | Durum |
 | ----- | ----- | ----- | ----- | ----- |
-| SR-01 | FR-20, FR-24, FR-27–29 | Listings, Exchange; `POST /listings`, `GET /listings`, `/exchange-offers`, `/listings/:id/status` | TC-20-01, TC-20-03, TC-24-01, TC-27-01, TC-29-01–03 | Aynı kart yapısı kontrolü eksik |
-| SR-02 | FR-51, FR-29 | Sustainability, Listings; `GET /stats/sustainability`, `/listings/:id/status` | TC-27-01, TC-28-03, TC-29-01–03 | Sayaçların yalnızca tamamlanan işlemleri sayması için test eksik |
-| SR-03 | FR-05, FR-51 | Users, Sustainability; `GET /users/:id`, `GET /stats/sustainability` | TC-05-01 | Platform toplam sayaçları için FR-51 testi eksik |
-| SR-04 | FR-30, FR-34 | Listings; `POST /listings`, `GET /listings` | TC-30-01, TC-34-01, TC-34-02 | Kargo seçeneğinin bulunmadığını kontrol eden test eksik |
-| SR-05 | FR-21, NFR-08 | Mobil fotoğraf işleme, Listings; `POST /listings` | TC-21-01, TC-21-02, TC-NFR08-01 | Cihazda sıkıştırma, 1280 px ve 1 MB kontrolleri eksik |
-| SR-06 | NFR-15, K-01 | Listings, Exchange, Messaging | TC-NFR15-01, TC-20-01, TC-27-01, TC-06-01, TC-29-01 | Akışlarda ödeme istenmediğini kontrol eden test eksik |
-| SR-07 | FR-02, FR-03, NFR-06 | Auth, Users, Listings, Messaging; `/auth/verify-email`, `/users/:id` | TC-02-01, TC-02-02, TC-03-01–03, TC-05-01, TC-NFR06-01 | Mevcut testlerle kapsanıyor |
+| SR-01 | FR-20, FR-24, FR-27–29 | Listings, Exchange; `POST /listings`, `GET /listings`, `/exchange-offers`, `/listings/:id/status` | TC-20-01, TC-20-03, TC-24-01, TC-27-01, TC-29-01–03, TC-SR01-01 | Planlanan testlerle kapsanıyor |
+| SR-02 | FR-51, FR-29 | Sustainability, Listings; `GET /stats/sustainability`, `/listings/:id/status` | TC-27-01, TC-28-03, TC-29-01–03, TC-51-01 | Planlanan testlerle kapsanıyor |
+| SR-03 | FR-05, FR-51 | Users, Sustainability; `GET /users/:id`, `GET /stats/sustainability` | TC-05-01, TC-51-02 | Planlanan testlerle kapsanıyor |
+| SR-04 | FR-30, FR-34 | Listings; `POST /listings`, `GET /listings` | TC-30-01, TC-34-01, TC-34-02, TC-SR04-01 | Planlanan testlerle kapsanıyor |
+| SR-05 | FR-21, NFR-08 | Mobil fotoğraf işleme, Listings; `POST /listings` | TC-21-01, TC-21-02, TC-NFR08-01, TC-SR05-01 | Planlanan testlerle kapsanıyor |
+| SR-06 | NFR-15, K-01 | Listings, Exchange, Messaging | TC-NFR15-01, TC-20-01, TC-27-01, TC-06-01, TC-29-01, TC-SR06-01 | Planlanan testlerle kapsanıyor |
+| SR-07 | FR-02, FR-03, NFR-06 | Auth, Users, Listings, Messaging; `/auth/verify-email`, `/users/:id` | TC-02-01, TC-02-02, TC-03-01–03, TC-05-01, TC-NFR06-01 | Planlanan testlerle kapsanıyor |
+
+Tablo 6.1, her fonksiyonel ve fonksiyonel olmayan gereksinimi tasarım bileşenlerine, API endpoint'lerine ve planlanan test case'lere bağlar. Yukarıdaki tablo aynı bağlantıları sürdürülebilirlik gereksinimleri için gösterir.
+
+**Tablo 6.1: Fonksiyonel ve fonksiyonel olmayan gereksinimler için izlenebilirlik matrisi**
+
+| Gereksinim | Özet | Tasarım bileşeni / API | 6.2’deki test case’ler |
+| ----- | ----- | ----- | ----- |
+| FR-01 | E-posta ve şifreyle kayıt | Auth; POST /auth/register | TC-01-01, TC-01-02, TC-01-03 |
+| FR-02 | Yalnızca desteklenen üniversite alan adları | Auth; POST /auth/register | TC-02-01, TC-02-02 |
+| FR-03 | E-posta doğrulama kodu | Auth; POST /auth/verify-email, POST /auth/resend-code | TC-03-01, TC-03-02, TC-03-03 |
+| FR-04 | Giriş ve çıkış | Auth; POST /auth/login | TC-04-01, TC-04-02, TC-04-03 |
+| FR-05 | Profil görüntüleme ve düzenleme | Users; GET /users/me, PATCH /users/me, GET /users/:id | TC-05-01, TC-05-02 |
+| FR-06 | Satıcıyla mesajlaşma | Messaging; POST /conversations, GET /conversations, GET /conversations/:id/messages, POST /conversations/:id/messages | TC-06-01, TC-06-02 |
+| FR-07 | Puan ve yorum | Users; GET /users/:id, POST /reviews | TC-07-01, TC-07-02 |
+| FR-08 | Uygulama içi bildirimler | Notifications; GET /notifications, PATCH /notifications/:id/read | TC-08-01 |
+| FR-20 | İlan oluşturma | Listings; POST /listings, GET /categories | TC-20-01, TC-20-02, TC-20-03 |
+| FR-21 | İlan fotoğrafları | Listings; POST /listings | TC-21-01, TC-21-02, TC-21-03 |
+| FR-22 | Kendi ilanını düzenleme ve silme | Listings; PATCH /listings/:id, DELETE /listings/:id | TC-22-01, TC-22-02, TC-22-03 |
+| FR-23 | İlan listesi ve detayı | Listings; GET /listings, GET /listings/:id | TC-23-01, TC-23-02 |
+| FR-24 | Arama ve filtreleme | Listings; GET /listings, GET /categories | TC-24-01, TC-24-02 |
+| FR-25 | Ders ismi ve akademik alan | Listings; GET /listings | TC-25-01 |
+| FR-26 | Favoriler | Listings; GET /users/me/favorites, POST/DELETE /listings/:id/favorite | TC-26-01, TC-26-02, TC-26-03 |
+| FR-27 | Takas teklifi gönderme | Exchange; GET /users/me/listings, POST /exchange-offers, GET /exchange-offers | TC-27-01, TC-27-02, TC-27-03 |
+| FR-28 | Teklifi kabul, ret veya iptal etme | Exchange; GET /exchange-offers, PATCH /exchange-offers/:id/status | TC-28-01, TC-28-02, TC-28-03, TC-28-04 |
+| FR-29 | İlanı tamamlama | Listings; GET /users/me/listings, PATCH /listings/:id/status | TC-29-01, TC-29-02, TC-29-03 |
+| FR-30 | Buluşma yeri | Listings; POST /listings | TC-30-01 |
+| FR-32 | Yönetici: kullanıcılar ve ilanlar | Admin; GET /admin/users, PATCH /admin/users/:id/status, PATCH /admin/listings/:id/remove | TC-32-01, TC-32-02, TC-32-03, TC-32-04 |
+| FR-33 | Yönetici: kategoriler | Admin; POST/PATCH /admin/categories, /admin/categories/:id | TC-33-01, TC-33-02, TC-33-03 |
+| FR-34 | Üniversite filtresi | Listings; GET /listings | TC-34-01, TC-34-02 |
+| FR-35 | Acil işareti | Listings; GET /listings, POST /listings | TC-35-01, TC-35-02 |
+| FR-50 | Benzer ilanlar | AI; GET /listings/:id/similar | TC-50-01, TC-50-02 |
+| FR-51 | Sürdürülebilirlik sayaçları | Sustainability; GET /stats/sustainability | TC-51-01, TC-51-02 |
+| FR-52 | Kategori önerisi | AI; GET /categories/suggest | TC-52-01, TC-52-02 |
+| FR-53 | Fotoğrafla arama | AI; POST /search/image | TC-53-01, TC-53-02 |
+| NFR-01 | Şifrelerin hash'lenmesi | Auth modülü; USERS.password\_hash | TC-NFR01-01 |
+| NFR-02 | 24 saatlik JWT | Auth modülü; JWT guard (MK-03, DA-07) | TC-NFR02-01 |
+| NFR-03 | Admin rolü kontrolü | Admin modülü; /admin endpoint'lerinde rol guard'ı | TC-NFR03-01 |
+| NFR-04 | Sunucu tarafında doğrulama | Global doğrulama katmanı; DTO sınıfları (MK-01) | TC-NFR04-01 |
+| NFR-05 | Deneme sınırı | Auth modülü; deneme sınırı (POST /auth/login, POST /auth/verify-email) | TC-NFR05-01 |
+| NFR-06 | Gizlilik ve KVKK metni | Users modülü (GET /users/:id); kayıt ekranı (Şekil 5.6) | TC-NFR06-01 |
+| NFR-07 | İlan listesi yükleme süresi | Listings modülü; sayfalama ve indeksler (GET /listings) | TC-NFR07-01 |
+| NFR-08 | Fotoğraf sınırları | Listings modülü; yükleme sınırları (POST /listings, MK-04) | TC-NFR08-01 |
+| NFR-09 | 3 dakikada ilk ilan | İlan formu ve navigasyon (Şekil 5.2 ve 5.9, Tablo 5.1) | TC-NFR09-01 |
+| NFR-10 | Anlaşılır hata mesajları | Sunucu hata mesajları; uygulamada tek istek katmanı | TC-NFR10-01 |
+| NFR-11 | Yapay zekâ servisi olmadan çalışma | AI modülü; 3 saniye zaman aşımı (MK-02, DA-09) | TC-NFR11-01 |
+| NFR-12 | Tutarlı hatalar, çökmeme | Global hata filtresi; uygulamada tek istek katmanı | TC-NFR12-01 |
+| NFR-13 | Android ve iOS kod tabanı | Flutter mobil uygulama (DA-01) | TC-NFR13-01 |
+| NFR-14 | Onaylı pull request'ler | GitHub iş akışı (7.1, B-05) | TC-NFR14-01 |
+| NFR-15 | Sıfır maliyet | Teknoloji seçimleri (7.1, MK-04, MK-05) | TC-NFR15-01 |
+| NFR-16 | İngilizce arayüz | Tüm uygulama ekranları; sunucu hata mesajları (DA-01) | TC-NFR16-01 |
 
 # **7\. Proje Yönetimi ve Uygulama Planı**
 
@@ -861,15 +916,15 @@ Sistem, ücretsiz ve açık kaynaklı araçlarla kurulur; proje bütçesi 0 TL'd
 
 | Katman | Teknoloji | Gerekçe | Değerlendirilen alternatif |
 | :---- | :---- | :---- | :---- |
-| Mobil uygulama | Flutter (Dart) | Tek kod tabanıyla Android ve iOS; ekipte Flutter eğitimi olan üye var | Ionic \+ Angular: web bilgisini kullanır ama daha az "native" his verir |
-| Sunucu | NestJS (Node.js, TypeScript) | Modüler yapısı Angular'a benzer; ekipte Angular deneyimi var | Express: daha basit ama yapıyı elle kurmak gerekir |
-| Veritabanı | PostgreSQL \+ TypeORM | Veriler ilişkisel (ilan, kullanıcı, teklif); ücretsiz; ER tasarımına uygun | Firebase: Cloud Storage artık Blaze (kullanıldıkça öde) planı gerektiriyor; Firestore ilişkisel değil |
-| Yapay zekâ | Python, FastAPI, scikit-learn | TF-IDF, cosine similarity ve görsel arama için önceden eğitilmiş CNN modelleri (ör. ResNet) hazır; ücretli API gerekmez | Ücretli LLM API'leri: 0 TL kuralına aykırı |
-| Kimlik doğrulama | JWT, bcrypt, e-posta doğrulama kodu | Standart, durumsuz (stateless) ve mobil istemciye uygun | Oturum (session) tabanlı doğrulama |
-| E-posta | Nodemailer \+ SMTP | Doğrulama kodu için yeterli, ücretsiz | Hazır e-posta servisleri |
+| Mobil uygulama | Flutter (Dart) \[11\] | Tek kod tabanıyla Android ve iOS; ekipte Flutter eğitimi olan üye var | Ionic \+ Angular: web bilgisini kullanır ama daha az "native" his verir |
+| Sunucu | NestJS (Node.js, TypeScript) \[12\] | Modüler yapısı Angular'a benzer; ekipte Angular deneyimi var | Express: daha basit ama yapıyı elle kurmak gerekir |
+| Veritabanı | PostgreSQL \+ TypeORM \[13\], \[14\] | Veriler ilişkisel (ilan, kullanıcı, teklif); ücretsiz; ER tasarımına uygun | Firebase: Cloud Storage artık Blaze (kullanıldıkça öde) planı gerektiriyor; Firestore ilişkisel değil |
+| Yapay zekâ | Python, FastAPI \[15\], scikit-learn \[8\], \[9\], PyTorch ve torchvision | TF-IDF, cosine similarity ve görsel arama için önceden eğitilmiş CNN modelleri (ör. ResNet) hazır; ücretli API gerekmez | Ücretli LLM API'leri: 0 TL kuralına aykırı |
+| Kimlik doğrulama | JWT \[16\], bcrypt, e-posta doğrulama kodu | Standart, durumsuz (stateless) ve mobil istemciye uygun | Oturum (session) tabanlı doğrulama |
+| E-posta | Nodemailer \+ SMTP \[17\] | Doğrulama kodu için yeterli, ücretsiz | Hazır e-posta servisleri |
 | Fotoğraf depolama | Sunucudaki uploads klasörü | Maliyetsiz; veritabanında yalnızca dosya yolu tutulur | Bulut depolama servisleri |
-| Test | Flutter test, Jest, pytest, Postman | Her katmanın kendi test aracı | Yalnızca elle test |
-| Ekip araçları | GitHub, Figma, draw.io | Ortak kod, ekran ve UML tasarımı | — |
+| Test | Flutter test \[11\], Jest \[18\], pytest \[19\], Postman \[20\] | Her katmanın kendi test aracı | Yalnızca elle test |
+| Ekip araçları | GitHub \[21\], Figma \[22\], draw.io \[23\] | Ortak kod, ekran ve UML tasarımı | — |
 
 Sunum, sunucunun dizüstü bilgisayarda çalıştırılması ve telefonun aynı ağ üzerinden bağlanmasıyla yapılır; bulut barındırma ücreti yoktur.
 
@@ -905,7 +960,7 @@ Görevler teknolojiye göre bölünmüştür; herkes bir katmanı derinlemesine 
 | :---- | :---- | :---- |
 | Pınar | Flutter: ilan, takas, admin ekranları | Bölüm 1, FR-20–49, Bölüm 5 (kendi ekranları), Bölüm 7 ve 8 |
 | Şevval | Flutter: giriş, profil, mesajlaşma, bildirim ekranları | 2.1, FR-01–19, genel use case diyagramı, Bölüm 5 (UI/UX kararları) |
-| Yaren | NestJS sunucu ve API | 7.1, NFR'ler, mimari, class ve sequence diyagramları, API tanımları |
+| Yaren | NestJS sunucu ve API | 7.1, NFR'ler (2.3), sistem mimarisi (4.1), modüller (4.2), class diyagramı, API tanımları (4.6), güvenlik, hata yönetimi ve performans (4.7), NFR test case'leri (6.2) |
 | Ada | PostgreSQL \+ yapay zekâ \+ test planı | FR-50–59, ER diyagramı, Bölüm 6 (test planı, RTM), kaynakça |
 
 ## **7.3 Zaman Planı, Kilometre Taşları ve Gantt Şeması (Pınar)**
@@ -943,7 +998,7 @@ Proje geliştirme ve demo sürecinde karşılaşılabilecek teknik, operasyonel 
 | **R-04** | **Yeni teknolojilerin öğrenme eğrisi ve takvim sıkışması: Flutter, NestJS ve TypeORM kurulumu ile öğrenme sürecinin uzayarak 13 haftalık geliştirme takvimini geciktirmesi.** | **Orta** | **Yüksek** | **Dönem arası 5 haftalık tatil (**WBS 2.1**) kurulum ve prototiplere ayrılır; 4.6'daki API uç noktaları erken sabitlenir ve önce** Must **öncelikli gereksinimler tamamlanır.** | **K-02, WBS 2.1, 7.5** |
 | **R-05** | **Kod birleştirme çakışmaları ve entegrasyon hataları: Dört ekip üyesinin mobil, sunucu ve yapay zekâ katmanlarında eşzamanlı geliştirdiği kodların birleştirilirken uyumsuzluk çıkarması.** | **Orta** | **Orta** | **GitHub üzerinde özellik dalları (feature branch) kullanılır, her değişiklik en az bir ekip üyesinin Pull Request onayıyla ana dala eklenir ve haftalık entegrasyon kontrolleri yapılır.** | **K-03, NFR-14** |
 | **R-06** | **Yüksek boyutlu fotoğrafların ağ ve disk yükü oluşturması: Kullanıcıların büyük boyutlu görseller yükleyerek yerel ağ aktarımını yavaşlatması ve sunucu disk alanını doldurması.** | **Düşük** | **Orta** | **Fotoğraflar sunucuya gönderilmeden önce cihazda uzun kenarı en fazla 1280 piksel olacak şekilde sıkıştırılır; sunucuda ilan başına en fazla 5 fotoğraf ve 5 MB sınırı uygulanır.** | **FR-21, NFR-08, SR-05** |
-| **R-07** | **Üniversite e-posta alt alan adı farklılıkları: Antalya'daki beş üniversitenin farklı öğrenci e-posta uzantıları (**@ogr...**,** @std...**) nedeniyle geçerli öğrencilerin kayıtta reddedilmesi.** | **Düşük** | **Orta** | UNIVERSITIES **tablosunda her üniversite için geçerli tüm öğrenci alan adı biçimleri tanımlanır ve geliştirme başında beş üniversitenin uzantıları doğrulanır.** | **FR-02, V-02** |
+| **R-07** | **Üniversite e-posta alt alan adı farklılıkları: Antalya'daki beş üniversitenin farklı öğrenci e-posta uzantıları (**@ogr...**,** @std...**) nedeniyle geçerli öğrencilerin kayıtta reddedilmesi.** | **Düşük** | **Orta** | Geliştirme başında beş üniversitenin gerçek öğrenci e-posta uzantıları kontrol edilir. Bir üniversite birden fazla uzantı kullanıyorsa UNIVERSITIES tablosundaki tek email\_domain alanı, her uzantı için bir satır tutan ayrı bir tabloya taşınır. | **FR-02, V-02** |
 
 ## **7.5 Gelecek Dönem Uygulama Yol Haritası (Pınar)**
 
@@ -956,7 +1011,7 @@ Proje geliştirme ve demo sürecinde karşılaşılabilecek teknik, operasyonel 
 | 3–4 (8 – 21 Mar) | Listings modülü (ilan, fotoğraf, kategori) | İlan oluşturma, listeleme ve detay ekranları, fotoğraf küçültme (SR-05) | Profil ekranları | Kategori verisi | İlan verme ve görüntüleme |
 | 5–6 (22 Mar – 4 Nis) | Listings arama ve filtre, Messaging modülü | Arama ve filtre, favoriler, acil işareti | Mesajlaşma ekranları | Index'ler, ilk test case'ler | Arama ve mesajlaşma |
 | 7–8 (5 – 18 Nis) | Exchange ve Notifications modülleri, Users (puanlama) | Takas teklifleri, ilan durumları | Bildirimler, puanlama | Entegrasyon testleri | Takas akışı uçtan uca |
-| 9–10 (19 Nis – 2 May) | AI modülü (Python servisine bağlantı) | Benzer ilanlar, fotoğrafla arama ekranı | Formda kategori önerisi | TF-IDF ve CNN ile görsel arama | Yapay zekâ özellikleri |
+| 9–10 (19 Nis – 2 May) | AI modülü (Python servisine bağlantı) | Benzer ilanlar, fotoğrafla arama ekranı | Formda kategori önerisi | TF-IDF ve CNN (PyTorch \[24\]) ile görsel arama | Yapay zekâ özellikleri |
 | 11 (3 – 9 May) | Admin ve Sustainability modülleri | Admin ekranları | Arayüz düzeltmeleri | Sürdürülebilirlik sayaçları | Tüm Must gereksinimler |
 | 12 (10 – 16 May) | Hata düzeltme | Hata düzeltme | Hata düzeltme | Sistem testi (Android) | Test edilmiş sürüm |
 | 13 (17 – 23 May) | Demo provası, rapor | Rapor, sunum | Rapor, sunum | Test sonuçları raporu | Final sunum hazır |
@@ -966,8 +1021,8 @@ Proje geliştirme ve demo sürecinde karşılaşılabilecek teknik, operasyonel 
 ## **8.1 Özet (Pınar)**
 
 RECAMPUS, Antalya'daki beş üniversitenin öğrencilerinin kullanılabilir durumdaki eşyalarını satabildiği, takas edebildiği, ücretsiz verebildiği ve aradıkları ürünler için ilan açabildiği bir mobil platformdur. Projenin amacı, kampüste hâlâ kullanılabilir olan ürünlerin atılmasını önlemek ve öğrenciler arasında güvenilir, ücretsiz bir paylaşım kanalı oluşturmaktır. Proje bu nedenle başta SDG 12 olmak üzere ilgili Sürdürülebilir Kalkınma Amaçlarına göre değerlendirilmiş ve sürdürülebilirlik etkisi tahmini değerlerle değil, gerçek işlem verisiyle ölçülecek şekilde tasarlanmıştır (1.5, 2.6).  
-Bu dönem sistemin analiz, tasarım ve planlama aşamaları tamamlanmıştır. Gereksinim belirtiminde 27 fonksiyonel, 16 fonksiyonel olmayan ve 7 sürdürülebilirlik gereksinimi tanımlanmış, her biri öncelik ve kabul kriteriyle ilişkilendirilmiştir. Sistem analizi kapsamında genel use case diyagramı, yedi ana use case için ayrıntılı açıklamalar ve üç activity diyagramı hazırlanmıştır. Tasarım aşamasında Flutter, NestJS, PostgreSQL ve Python yapay zekâ servisinden oluşan mimari; class, sequence ve ER diyagramları ile REST API tanımları ortaya konmuş, kullanıcı arayüzü Figma'da wireframe olarak tasarlanmıştır.  
-Test planında birim, entegrasyon ve sistem testlerinden oluşan bir strateji, 79 test case ve gereksinimleri tasarım bileşenleri ile testlere bağlayan izlenebilirlik matrisi hazırlanmıştır. Proje yönetimi bölümünde iş kırılım yapısı, Gantt şeması, risk analizi ve ikinci dönem için 13 haftalık uygulama yol haritası tanımlanmıştır. Böylece sistem, ikinci dönemde doğrudan geliştirmeye geçilebilecek şekilde hazırdır.
+Bu dönem sistemin analiz, tasarım ve planlama aşamaları tamamlanmıştır. Gereksinim belirtiminde 27 fonksiyonel, 16 fonksiyonel olmayan ve 7 sürdürülebilirlik gereksinimi tanımlanmış, her biri öncelik ve kabul kriteriyle ilişkilendirilmiştir. Sistem analizi kapsamında genel use case diyagramı, sekiz ana use case için ayrıntılı açıklamalar ve üç activity diyagramı hazırlanmıştır. Tasarım aşamasında Flutter, NestJS, PostgreSQL ve Python yapay zekâ servisinden oluşan mimari; class, sequence ve ER diyagramları ile REST API tanımları ortaya konmuş, kullanıcı arayüzü Figma'da wireframe olarak tasarlanmıştır.  
+Test planında birim, entegrasyon ve sistem testlerinden oluşan bir strateji, 85 test case ve gereksinimleri tasarım bileşenleri ile testlere bağlayan izlenebilirlik matrisi hazırlanmıştır. Proje yönetimi bölümünde iş kırılım yapısı, Gantt şeması, risk analizi ve ikinci dönem için 13 haftalık uygulama yol haritası tanımlanmıştır. Böylece sistem, ikinci dönemde doğrudan geliştirmeye geçilebilecek şekilde hazırdır.
 
 ## **8.2 Beklenen Zorluklar ve Sonraki Adımlar (Pınar)**
 
@@ -976,36 +1031,50 @@ Rapor danışman geri bildirimlerine göre düzeltilip 20 Aralık'ta teslim edil
 
 ## **8.3 Kaynakça (Ada)**
 
-\[1\] Flutter, “Flutter Documentation.” \[Online\]. Available: [https\://docs.flutter.dev/](https://docs.flutter.dev/). \[Accessed: Dec. 11, 2026\].
+\[1\] I. Williams and L. Powell, “Sustainable resource management by students at higher education institutions,” Detritus, vol. 6, pp. 11–24, 2019, doi: 10.31025/2611-4135/2019.13813.
 
-\[2\] NestJS, “NestJS Documentation.” \[Online\]. Available: [https\://docs.nestjs.com/](https://docs.nestjs.com/). \[Accessed: Dec. 11, 2026\].
+\[2\] V. Ö. Akgün and A. Mezde, “The impact of consumer motivation on repurchase in online second-hand shopping experience: An application on aimed at measuring university student tendencies,” Third Sector Social Economic Review, vol. 59, no. 4, pp. 2643–2666, 2024, doi: 10.15659/3.sektor-sosyal-ekonomi.24.11.2555.
 
-\[3\] PostgreSQL Global Development Group, “PostgreSQL Documentation.” \[Online\]. Available: [https\://www\.postgresql.org/docs/](https://www.postgresql.org/docs/). \[Accessed: Dec. 11, 2026\].
+\[3\] Dolap, “Dolap’ta alıcı hizmet bedeli & Satıcı komisyonu.” \[Online\]. Available: https\://dolap-help.freshdesk.com/support/solutions/articles/150000041487. \[Accessed: Dec. 19, 2026\].
 
-\[4\] TypeORM, “TypeORM Documentation.” \[Online\]. Available: [https\://typeorm.io/docs/](https://typeorm.io/docs/). \[Accessed: Dec. 11, 2026\].
+\[4\] Dolap, “Kargo gönderim ücretini kim öder?” \[Online\]. Available: https\://dolap-help.freshdesk.com/support/solutions/articles/150000088294. \[Accessed: Dec. 19, 2026\].
 
-\[5\] FastAPI, “FastAPI Documentation.” \[Online\]. Available: [https\://fastapi.tiangolo.com/](https://fastapi.tiangolo.com/). \[Accessed: Dec. 11, 2026\].
+\[5\] Facebook Help Center, “Facebook Marketplace’te Alışveriş Koruması nasıl çalışır?” \[Online\]. Available: https\://www\.facebook.com/help/228307904608701. \[Accessed: Dec. 19, 2026\].
 
-\[6\] scikit-learn developers, “TfidfVectorizer.” \[Online\]. Available: [https\://scikit-learn.org/stable/modules/generated/sklearn.feature\_extraction.text.TfidfVectorizer.html](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html). \[Accessed: Dec. 11, 2026\].
+\[6\] United Nations, “Transforming our world: the 2030 Agenda for Sustainable Development,” UN General Assembly Resolution A/RES/70/1, 2015\. \[Online\]. Available: https\://sdgs.un.org/2030agenda. \[Accessed: Dec. 11, 2026\].
 
-\[7\] scikit-learn developers, “Cosine Similarity.” \[Online\]. Available: [https\://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine\_similarity.html](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html). \[Accessed: Dec. 11, 2026\].
+\[7\] Republic of Türkiye, “Personal Data Protection Law,” Law No. 6698, Official Gazette, no. 29677, Apr. 7, 2016\. \[Online\]. Available: https\://www\.kvkk.gov.tr/Icerik/6649/Personal-Data-Protection-Law. \[Accessed: Dec. 19, 2026\].
 
-\[8\] K. He, X. Zhang, S. Ren, and J. Sun, “Deep Residual Learning for Image Recognition,” in *Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)*, 2016, pp. 770–778, doi: 10.1109/CVPR.2016.90.
+\[8\] scikit-learn developers, “TfidfVectorizer.” \[Online\]. Available: https\://scikit-learn.org/stable/modules/generated/sklearn.feature\_extraction.text.TfidfVectorizer.html. \[Accessed: Dec. 11, 2026\].
 
-\[9\] pytest developers, “pytest Documentation.” \[Online\]. Available: [https\://docs.pytest.org/en/stable/](https://docs.pytest.org/en/stable/). \[Accessed: Dec. 11, 2026\].
+\[9\] scikit-learn developers, “Cosine Similarity.” \[Online\]. Available: https\://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine\_similarity.html. \[Accessed: Dec. 11, 2026\].
 
-\[10\] Jest, “Jest Documentation.” \[Online\]. Available: [https\://jestjs.io/docs/getting-started](https://jestjs.io/docs/getting-started). \[Accessed: Dec. 11, 2026\].
+\[10\] K. He, X. Zhang, S. Ren, and J. Sun, “Deep Residual Learning for Image Recognition,” in *Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)*, 2016, pp. 770–778, doi: 10.1109/CVPR.2016.90.
 
-\[11\] Postman, “Postman Documentation.” \[Online\]. Available: [https\://learning.postman.com/docs/](https://learning.postman.com/docs/). \[Accessed: Dec. 11, 2026\].
+\[11\] Flutter, “Flutter Documentation.” \[Online\]. Available: https\://docs.flutter.dev/. \[Accessed: Dec. 11, 2026\].
 
-\[12\] Nodemailer, “Nodemailer Documentation: SMTP Transport.” \[Online\]. Available: [https\://nodemailer.com/smtp.html](https://nodemailer.com/smtp.html). \[Accessed: Dec. 11, 2026\].
+\[12\] NestJS, “NestJS Documentation.” \[Online\]. Available: https\://docs.nestjs.com/. \[Accessed: Dec. 11, 2026\].
 
-\[13\] M. Jones, J. Bradley, and N. Sakimura, “JSON Web Token (JWT),” RFC 7519, May 2015\. \[Online\]. Available: [https\://www\.rfc-editor.org/rfc/rfc7519](https://www.rfc-editor.org/rfc/rfc7519). \[Accessed: Dec. 11, 2026\].
+\[13\] PostgreSQL Global Development Group, “PostgreSQL Documentation.” \[Online\]. Available: https\://www\.postgresql.org/docs/. \[Accessed: Dec. 11, 2026\].
 
-\[14\] GitHub, “GitHub Docs.” \[Online\]. Available: [https\://docs.github.com/](https://docs.github.com/). \[Accessed: Dec. 11, 2026\].
+\[14\] TypeORM, “TypeORM Documentation.” \[Online\]. Available: https\://typeorm.io/docs/. \[Accessed: Dec. 11, 2026\].
 
-\[15\] Figma, “Figma Help Center.” \[Online\]. Available: [https\://help.figma.com/](https://help.figma.com/). \[Accessed: Dec. 11, 2026\].
+\[15\] FastAPI, “FastAPI Documentation.” \[Online\]. Available: https\://fastapi.tiangolo.com/. \[Accessed: Dec. 11, 2026\].
 
-\[16\] draw.io, “draw.io Documentation.” \[Online\]. Available: [https\://www\.drawio.com/docs/](https://www.drawio.com/docs/). \[Accessed: Dec. 11, 2026\].
+\[16\] M. Jones, J. Bradley, and N. Sakimura, “JSON Web Token (JWT),” RFC 7519, May 2015\. \[Online\]. Available: https\://www\.rfc-editor.org/rfc/rfc7519. \[Accessed: Dec. 11, 2026\].
 
-\[17\] United Nations, “Transforming our world: the 2030 Agenda for Sustainable Development,” UN General Assembly Resolution A/RES/70/1, 2015\. \[Online\]. Available: [https\://sdgs.un.org/2030agenda](https://sdgs.un.org/2030agenda). \[Accessed: Dec. 11, 2026\].
+\[17\] Nodemailer, “Nodemailer Documentation: SMTP Transport.” \[Online\]. Available: https\://nodemailer.com/smtp.html. \[Accessed: Dec. 11, 2026\].
+
+\[18\] Jest, “Jest Documentation.” \[Online\]. Available: https\://jestjs.io/docs/getting-started. \[Accessed: Dec. 11, 2026\].
+
+\[19\] pytest developers, “pytest Documentation.” \[Online\]. Available: https\://docs.pytest.org/en/stable/. \[Accessed: Dec. 11, 2026\].
+
+\[20\] Postman, “Postman Documentation.” \[Online\]. Available: https\://learning.postman.com/docs/. \[Accessed: Dec. 11, 2026\].
+
+\[21\] GitHub, “GitHub Docs.” \[Online\]. Available: https\://docs.github.com/. \[Accessed: Dec. 11, 2026\].
+
+\[22\] Figma, “Figma Help Center.” \[Online\]. Available: https\://help.figma.com/. \[Accessed: Dec. 11, 2026\].
+
+\[23\] draw.io, “draw.io Documentation.” \[Online\]. Available: https\://www\.drawio.com/docs/. \[Accessed: Dec. 11, 2026\].
+
+\[24\] PyTorch Contributors, “ResNet,” Torchvision Documentation. \[Online\]. Available: https\://docs.pytorch.org/vision/stable/models/resnet.html. \[Accessed: Dec. 19, 2026\].
