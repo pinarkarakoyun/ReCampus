@@ -199,7 +199,7 @@ Fonksiyonel olmayan gereksinimler, sistemin işlevlerini hangi kalite ölçütle
 | NFR-03 | Güvenlik | Yönetici işlemleri yalnızca admin rolüne sahip kullanıcılar tarafından yapılabilmelidir. | Must | Öğrenci hesabının token'ıyla Postman'den tüm yönetici endpoint'lerine istek atılır. Her biri 403 hatası ile reddedilir ve veride değişiklik olmaz. |
 | NFR-04 | Güvenlik | API'ye gelen tüm veriler sunucu tarafında doğrulanmalıdır (boş alan, uzunluk, tür). | Must | Postman ile her endpoint'e boş, çok uzun ve yanlış türde veri gönderilir. API 400 hatası döner ve veritabanına kayıt yapılmaz. |
 | NFR-05 | Güvenlik | Giriş ve doğrulama kodu denemeleri sınırlandırılmalıdır (15 dakika içinde 5 hatalı giriş denemesinden sonra hesap 15 dakika kilitlenir; doğrulama kodu için FR-03'teki sınır geçerlidir). | Must | Postman ile art arda 6 hatalı giriş denemesi yapılır. 6\. deneme reddedilir ve kilit süresince doğru şifreyle de giriş yapılamaz. |
-| NFR-06 | Gizlilik | Profilde telefon numarası gibi gereksiz kişisel bilgiler gösterilmemeli; kişisel veriler KVKK'ya \[7\] uygun bir aydınlatma metniyle işlenmelidir. Diğer kullanıcılar yalnızca ad, üniversite, bölüm ve puanı görebilir; e-posta adresi gösterilmez. | Must | Postman ile başka bir kullanıcının profil bilgisi istenir, cevapta e-posta ve telefon bulunmaz. Kayıt ekranında KVKK aydınlatma metninin gösterildiği kontrol edilir. |
+| NFR-06 | Gizlilik | Profilde telefon numarası gibi gereksiz kişisel bilgiler gösterilmemeli; kişisel veriler KVKK'ya \[7\] uygun bir aydınlatma metniyle işlenmelidir. Diğer kullanıcılar yalnızca ad, üniversite, bölüm, puan, yorumlar ve sürdürülebilirlik sayaçlarını görebilir; e-posta adresi gösterilmez. | Must | Postman ile başka bir kullanıcının profil bilgisi istenir, cevapta e-posta ve telefon bulunmaz. Kayıt ekranında KVKK aydınlatma metninin gösterildiği kontrol edilir. |
 | NFR-07 | Performans | 100 ilanlık veriyle ilan listesi yerel ağda 2 saniyeden kısa sürede yüklenmelidir. | Should | Veritabanına 100 örnek ilan eklenir ve Postman'den liste isteği 10 kez atılır. Tüm cevap süreleri 2 saniyenin altında olur. |
 | NFR-08 | Performans | İlan başına fotoğraf sayısı ve boyutu sınırlandırılmalıdır (sınırlar için bkz. FR-21). | Must | Bir ilana 6\. fotoğraf ve 5 MB'tan büyük bir dosya yüklenmeye çalışılır. İki istek de reddedilir ve sunucudaki fotoğraf klasörüne dosya kaydedilmez. |
 | NFR-09 | Kullanılabilirlik | Yeni bir kullanıcı kayıt sonrası ilk ilanını 3 dakikadan kısa sürede verebilmelidir. | Should | Uygulamayı ilk kez kullanan 5 öğrenciye "ilk ilanını ver" görevi verilir ve süre kronometreyle tutulur. En az 4'ü 3 dakikanın altında tamamlar. |
@@ -332,7 +332,7 @@ Bu bölüm, 1.5'te seçilen SDG'lerden türetilen mühendislik gereksinimlerini 
 | Ön koşul | Öğrenci giriş yapmış, e-postası doğrulanmış ve hesabı askıda değil. |
 | Tetikleyici | Öğrenci "İlan Ver" butonuna basar. |
 | Ana akış | 1\. Sistem ilan formunu gösterir. 2\. Öğrenci ilan türünü seçer. 3\. Öğrenci başlık ve açıklama girer. 4\. Sistem başlığa göre kategori önerir (FR-52); öğrenci öneriyi kabul eder ya da değiştirir. 5\. Öğrenci ürün durumunu ve (satış ilanıysa) fiyatı girer. 6\. Öğrenci 1-5 fotoğraf ekler. 7\. Öğrenci "Yayınla"ya basar. 8\. Sistem alanları kontrol eder ve ilanı "yayında" olarak kaydeder. 9\. Sistem ilan detay sayfasını gösterir. |
-| Alternatif akış | 2a. Takas, ücretsiz veya aranıyor seçilirse fiyat alanı gizlenir. 2b. "Aranıyor" seçilirse fotoğraf isteğe bağlıdır; 6\. adım atlanabilir. 4a. Yapay zekâ servisi çalışmıyorsa öneri gösterilmez; öğrenci kategoriyi listeden seçer (NFR-11). 5a. Öğrenci ders ismi ve fakülte/bölüm ekler. 5b. Öğrenci buluşma yerini yazar. 5c. Öğrenci ilanı acil işaretler ve süresini (1, 3 veya 7 gün) seçer. |
+| Alternatif akış | 2a. Takas, ücretsiz veya aranıyor seçilirse fiyat alanı gizlenir. 2b. "Aranıyor" seçilirse fotoğraf isteğe bağlıdır; 6\. adım atlanabilir. 4a. Yapay zekâ servisi çalışmıyorsa öneri gösterilmez; öğrenci kategoriyi listeden seçer (FR-52, DA-09). 5a. Öğrenci ders ismi ve fakülte/bölüm ekler. 5b. Öğrenci buluşma yerini yazar. 5c. Öğrenci ilanı acil işaretler ve süresini (1, 3 veya 7 gün) seçer. |
 | İstisnalar | 6a. Dosya JPG/PNG değilse ya da 5 MB'tan büyükse yüklenmez ve sebebi gösterilir. 6b. Altıncı fotoğraf eklenmeye çalışılırsa eklenmez. 8a. Zorunlu alan eksikse hata mesajı gösterilir, form korunur. 8b. Bağlantı hatasında ilan kaydedilmez, form korunur. |
 | Son koşul | İlan "yayında" durumunda kaydedilmiş ve listede görünüyor; acil işaretlendiyse rozetiyle görünüyor. |
 
@@ -416,7 +416,7 @@ Bu diyagram, öğrencinin kayıt formunu doldurmasından üniversite e-posta ala
 ![create-listing-activity](gorseller/create-listing-activity.png)
 
 ***Şekil 3.3: Create Listing (UC-20) activity diyagramı***  
-Diyagram, öğrencinin ilan oluşturma akışını öğrenci, sistem ve yapay zekâ servisi kulvarlarında gösterir. Sistem başlığa göre kategori önerir. Servis yanıt vermezse öğrenci kategoriyi listeden seçer (NFR-11). Zorunlu alanlar eksikse ilan kaydedilmez ve öğrenci formu düzelterek tekrar yayınlar.
+Diyagram, öğrencinin ilan oluşturma akışını öğrenci, sistem ve yapay zekâ servisi kulvarlarında gösterir. Sistem başlığa göre kategori önerir. Servis yanıt vermezse öğrenci kategoriyi listeden seçer (FR-52, DA-09). Zorunlu alanlar eksikse ilan kaydedilmez ve öğrenci formu düzelterek tekrar yayınlar.
 
 ![exchange-offer-activity](gorseller/exchange-offer-activity.png)
 
@@ -477,7 +477,7 @@ Bu bölümde sistemin ana sınıfları ve önemli iş akışlarında bileşenler
 
 ***![create-listing-sequence](gorseller/create-listing-sequence.png)***  
 ***Şekil 4.3: Create Listing (UC-20) sequence diyagramı***  
-   Diyagram, öğrencinin ilan oluşturma isteğinin mobil uygulama, API, yapay zekâ servisi ve veritabanı arasında hangi sırayla işlendiğini gösterir. Öğrenci başlığı girdiğinde API yapay zekâ servisinden kategori önerisi ister (FR-52); servis 3 saniye içinde yanıt vermezse öğrenciye kategori listesi gösterilir ve akış devam eder (NFR-11). "Yayınla" isteğinde API alanları ve fotoğrafları doğrular (FR-20, FR-21). Doğrulama başarılıysa fotoğraflar sunucudaki klasöre kaydedilir ve ilan "yayında" durumunda veritabanına eklenir; başarısızsa 400 hatası döner ve form verileri korunur.
+   Diyagram, öğrencinin ilan oluşturma isteğinin mobil uygulama, API, yapay zekâ servisi ve veritabanı arasında hangi sırayla işlendiğini gösterir. Öğrenci başlığı girdiğinde API yapay zekâ servisinden kategori önerisi ister (FR-52); servis 3 saniye içinde yanıt vermezse öğrenciye kategori listesi gösterilir ve akış devam eder (FR-52, DA-09). "Yayınla" isteğinde API alanları ve fotoğrafları doğrular (FR-20, FR-21). Doğrulama başarılıysa fotoğraflar sunucudaki klasöre kaydedilir ve ilan "yayında" durumunda veritabanına eklenir; başarısızsa 400 hatası döner ve form verileri korunur.
 
 ***![exchange-offer-sequence](gorseller/exchange-offer-sequence.png)***  
 ***Şekil 4.4: Send Exchange Offer (UC-27) sequence diyagramı***  
