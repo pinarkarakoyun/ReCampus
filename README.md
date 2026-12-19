@@ -12,7 +12,7 @@ Bu repo, Antalya Bilim Üniversitesi Bilgisayar Mühendisliği bitirme projesi (
 
 | Dönem | Odak | Durum |
 |---|---|---|
-| **Dönem 1** (Graduation Project I) | Analiz, gereksinimler, tasarım, rapor. **Kod yok.** | 🟡 Devam ediyor |
+| **Dönem 1** (Graduation Project I) | Analiz, gereksinimler, tasarım, rapor. **Kod yok.** | ✅ Bitti |
 | **Dönem 2** (Graduation Project II) | Uygulamanın geliştirilmesi, test, sunum | ⏳ Başlamadı |
 
 **Dönem 1 rapor teslimi:** 20 Aralık 2026, 17:00
