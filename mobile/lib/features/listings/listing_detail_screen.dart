@@ -281,7 +281,7 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
       children: [
         Stack(
           children: [
-            PhotoPager(photoCount: detail.photoCount),
+            PhotoPager(photos: detail.photos),
             if (!listing.isMine)
               Positioned(
                 top: 8,
@@ -325,7 +325,7 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                 ),
               _InfoTable(
                 rows: {
-                  'Category': detail.category,
+                  'Category': detail.category.name,
                   'Condition': detail.condition,
                   'Course': ?detail.courseName,
                   'Academic field': ?detail.academicField,

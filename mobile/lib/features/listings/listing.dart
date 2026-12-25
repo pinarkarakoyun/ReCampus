@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 /// İlan durumları (FR-29). Silinen ve kaldırılan ilanlar uygulamaya hiç gelmez.
 enum ListingStatus {
   active('Active'),
@@ -37,6 +39,21 @@ class University {
   final String name;
 }
 
+class Category {
+  const Category(this.id, this.name);
+
+  final int id;
+  final String name;
+}
+
+/// İlan fotoğrafı. API bağlanınca buraya fotoğrafın adresi de eklenecek.
+class ListingPhoto {
+  const ListingPhoto([this.bytes]);
+
+  /// Örnek ilanlarda boştur; yerine gri kutu gösterilir.
+  final Uint8List? bytes;
+}
+
 /// İlan kartında gösterilen bilgiler (FR-23).
 class Listing {
   const Listing({
@@ -46,6 +63,7 @@ class Listing {
     required this.university,
     required this.createdAt,
     this.status = ListingStatus.active,
+    this.cover,
     this.price,
     this.urgentUntil,
     this.isMine = false,
@@ -58,6 +76,9 @@ class Listing {
   final University university;
   final DateTime createdAt;
   final ListingStatus status;
+
+  /// İlk fotoğraf (FR-21); "aranıyor" ilanında olmayabilir.
+  final ListingPhoto? cover;
 
   /// Yalnızca satış ilanlarında dolu (FR-20).
   final double? price;
@@ -89,6 +110,7 @@ class Listing {
     university: university,
     createdAt: createdAt,
     status: status ?? this.status,
+    cover: cover,
     price: price,
     urgentUntil: urgentUntil,
     isMine: isMine,

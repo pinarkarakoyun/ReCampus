@@ -125,7 +125,7 @@ GoRouter createRouter(Session session, ListingRepository listings) {
       // '/listings/:id'den önce gelmeli; yoksa 'new' bir id sanılır.
       GoRoute(
         path: AppRoutes.createListing,
-        builder: (_, _) => const ListingFormScreen(),
+        builder: (_, _) => ListingFormScreen(repository: listings),
       ),
       GoRoute(
         path: '/listings/:id',
@@ -136,8 +136,10 @@ GoRouter createRouter(Session session, ListingRepository listings) {
         routes: [
           GoRoute(
             path: 'edit',
-            builder: (_, state) =>
-                ListingFormScreen(listingId: state.pathParameters['id']),
+            builder: (_, state) => ListingFormScreen(
+              listingId: state.pathParameters['id'],
+              repository: listings,
+            ),
           ),
           GoRoute(
             path: 'offer',

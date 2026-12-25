@@ -24,7 +24,7 @@ class ListingDetail {
     required this.category,
     required this.condition,
     required this.description,
-    this.photoCount = 1,
+    this.photos = const [],
     this.courseName,
     this.faculty,
     this.department,
@@ -33,12 +33,12 @@ class ListingDetail {
 
   final Listing listing;
   final UserSummary owner;
-  final String category;
+  final Category category;
   final String condition;
   final String description;
 
-  /// API bağlanınca yerini fotoğraf adresleri alacak.
-  final int photoCount;
+  /// İlki kapak fotoğrafıdır (FR-21).
+  final List<ListingPhoto> photos;
 
   // İsteğe bağlı alanlar (FR-25, FR-30)
   final String? courseName;
@@ -56,7 +56,7 @@ class ListingDetail {
     category: category,
     condition: condition,
     description: description,
-    photoCount: photoCount,
+    photos: photos,
     courseName: courseName,
     faculty: faculty,
     department: department,
