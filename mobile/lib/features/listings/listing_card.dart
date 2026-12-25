@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
+import 'favorite_button.dart';
 import 'listing.dart';
+import 'listing_badges.dart';
 
 /// Ana sayfa, arama ve benzer ilanlarda kullanılan ilan kartı (Şekil 5.1).
 class ListingCard extends StatelessWidget {
@@ -50,18 +52,9 @@ class ListingCard extends StatelessWidget {
                   Positioned(
                     top: 4,
                     right: 4,
-                    child: IconButton(
-                      tooltip: listing.isFavorite
-                          ? 'Remove from favorites'
-                          : 'Add to favorites',
-                      style: IconButton.styleFrom(
-                        backgroundColor: Colors.white,
-                      ),
-                      iconSize: 20,
+                    child: FavoriteButton(
+                      isFavorite: listing.isFavorite,
                       onPressed: onFavorite,
-                      icon: listing.isFavorite
-                          ? const Icon(Icons.favorite, color: AppColors.urgent)
-                          : const Icon(Icons.favorite_border),
                     ),
                   ),
               ],
@@ -72,23 +65,7 @@ class ListingCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: 4,
                 children: [
-                  Wrap(
-                    spacing: 4,
-                    runSpacing: 4,
-                    children: [
-                      _Badge(
-                        listing.type.label,
-                        color: AppColors.primary,
-                        background: AppColors.primaryLight,
-                      ),
-                      if (listing.isUrgent)
-                        _Badge(
-                          'Urgent ${listing.type.label}',
-                          color: AppColors.urgent,
-                          background: AppColors.urgentLight,
-                        ),
-                    ],
-                  ),
+                  ListingBadges(listing: listing),
                   Text(
                     listing.title,
                     maxLines: 2,
@@ -114,33 +91,6 @@ class ListingCard extends StatelessWidget {
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Badge extends StatelessWidget {
-  const _Badge(this.label, {required this.color, required this.background});
-
-  final String label;
-  final Color color;
-  final Color background;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          color: color,
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
         ),
       ),
     );

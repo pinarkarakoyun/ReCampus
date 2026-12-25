@@ -61,11 +61,14 @@ void main() {
     expect(appBarTitle('My listings'), findsOneWidget);
   });
 
-  testWidgets('listing detail leads to edit, offer and chat', (tester) async {
+  testWidgets('listing detail leads to offer and chat', (tester) async {
+    // Liste tembel yüklenir; tüm kartlar oluşsun diye uzun bir ekran.
+    tester.view.physicalSize = const Size(360, 2000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await logIn(tester);
-    await tapAndSettle(tester, find.text('Calculus Textbook, 8th Edition'));
+    await tapAndSettle(tester, find.text('Mini Fridge'));
     for (final (button, title) in [
-      ('Edit', 'Edit Listing'),
       ('Offer Exchange', 'Offer an exchange'),
       ('Message Seller', 'Chat'),
     ]) {

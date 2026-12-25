@@ -3,7 +3,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/router/app_routes.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/message_view.dart';
 import '../../core/widgets/notification_bell.dart';
+import '../listings/favorite_button.dart';
 import '../listings/listing.dart';
 import '../listings/listing_card.dart';
 import '../listings/listing_repository.dart';
@@ -101,30 +103,17 @@ class _HomeScreenState extends State<HomeScreen> {
     await Future.wait([UniversityFilterStore.save(null), _load()]);
   }
 
-  /// Kalbi hemen değiştirir; kayıt başarısız olursa geri alır.
-  Future<void> _toggleFavorite(Listing listing) async {
-    final isFavorite = !listing.isFavorite;
-    _showFavorite(listing.id, isFavorite);
-    try {
-      await widget.repository.setFavorite(listing.id, isFavorite);
-    } on Exception {
-      if (!mounted) return;
-      _showFavorite(listing.id, !isFavorite);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Could not update favorites. Check your connection and try again.',
-          ),
-        ),
-      );
-    }
+  Future<void> _openListing(Listing listing) async {
+    await context.push(AppRoutes.listing(listing.id));
+    // Detayda favori değişmiş ya da ilan silinmiş/tamamlanmış olabilir.
+    if (mounted) await _load();
   }
 
   void _showFavorite(String id, bool isFavorite) {
     setState(() {
       _listings = [
         for (final l in _listings)
-          if (l.id == id) l.withFavorite(isFavorite) else l,
+          if (l.id == id) l.copyWith(isFavorite: isFavorite) else l,
       ];
     });
   }
@@ -200,7 +189,7 @@ class _HomeScreenState extends State<HomeScreen> {
       return const Center(child: CircularProgressIndicator());
     }
     if (_hasError) {
-      return _Message(
+      return MessageView(
         text: 'Could not load listings. Check your connection and try again.',
         buttonLabel: 'Try again',
         onPressed: _load,
@@ -208,12 +197,12 @@ class _HomeScreenState extends State<HomeScreen> {
     }
     if (_listings.isEmpty) {
       return _hasFilters
-          ? _Message(
+          ? MessageView(
               text: 'No listings match your filters.',
               buttonLabel: 'Clear filters',
               onPressed: _clearFilters,
             )
-          : _Message(
+          : MessageView(
               text: 'No listings yet. Be the first to add one!',
               buttonLabel: 'Create listing',
               onPressed: () => context.push(AppRoutes.createListing),
@@ -248,8 +237,13 @@ class _HomeScreenState extends State<HomeScreen> {
     final listing = _listings[index];
     return ListingCard(
       listing: listing,
-      onTap: () => context.push(AppRoutes.listing(listing.id)),
-      onFavorite: () => _toggleFavorite(listing),
+      onTap: () => _openListing(listing),
+      onFavorite: () => toggleFavorite(
+        context,
+        repository: widget.repository,
+        listing: listing,
+        show: (isFavorite) => _showFavorite(listing.id, isFavorite),
+      ),
     );
   }
 }
@@ -285,34 +279,6 @@ class _SearchBox extends StatelessWidget {
               onPressed: () => context.go(AppRoutes.photoSearch),
               icon: const Icon(Icons.photo_camera_outlined),
             ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Message extends StatelessWidget {
-  const _Message({
-    required this.text,
-    required this.buttonLabel,
-    required this.onPressed,
-  });
-
-  final String text;
-  final String buttonLabel;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          spacing: 16,
-          children: [
-            Text(text, textAlign: TextAlign.center),
-            OutlinedButton(onPressed: onPressed, child: Text(buttonLabel)),
           ],
         ),
       ),

@@ -129,8 +129,10 @@ GoRouter createRouter(Session session, ListingRepository listings) {
       ),
       GoRoute(
         path: '/listings/:id',
-        builder: (_, state) =>
-            ListingDetailScreen(listingId: state.pathParameters['id']!),
+        builder: (_, state) => ListingDetailScreen(
+          listingId: state.pathParameters['id']!,
+          repository: listings,
+        ),
         routes: [
           GoRoute(
             path: 'edit',
