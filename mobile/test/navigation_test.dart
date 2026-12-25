@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:recampus/app.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 Finder appBarTitle(String text) =>
     find.descendant(of: find.byType(AppBar), matching: find.text(text));
@@ -20,6 +21,8 @@ Future<void> logIn(WidgetTester tester, {bool asAdmin = false}) async {
 }
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
   testWidgets('sign up leads through verification to home', (tester) async {
     await tester.pumpWidget(const RecampusApp());
     await tester.pumpAndSettle();
@@ -58,11 +61,14 @@ void main() {
     expect(appBarTitle('My listings'), findsOneWidget);
   });
 
-  testWidgets('listing detail leads to edit, offer and chat', (tester) async {
+  testWidgets('listing detail leads to offer and chat', (tester) async {
+    // Liste tembel yüklenir; tüm kartlar oluşsun diye uzun bir ekran.
+    tester.view.physicalSize = const Size(360, 2000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await logIn(tester);
-    await tapAndSettle(tester, find.text('Open sample listing'));
+    await tapAndSettle(tester, find.text('Mini Fridge'));
     for (final (button, title) in [
-      ('Edit', 'Edit Listing'),
       ('Offer Exchange', 'Offer an exchange'),
       ('Message Seller', 'Chat'),
     ]) {

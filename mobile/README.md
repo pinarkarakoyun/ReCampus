@@ -1,6 +1,6 @@
 # mobile/ — Flutter mobil uygulama
 
-RECAMPUS'ın Flutter ile yazılan mobil uygulaması. Şu an proje iskeleti hazır: navigasyon çalışıyor, ekranların içi boş.
+RECAMPUS'ın Flutter ile yazılan mobil uygulaması. Navigasyon, ana sayfa, ilan detayı ve ilan formu çalışıyor; diğer ekranların içi henüz boş.
 
 - **Sorumlular:** Pınar (ilan, arama, takas, admin ekranları) ve Şevval (giriş, profil, mesajlaşma, bildirim ekranları)
 - **Rehberler:** [Pınar](../docs/rehberler/pinar-flutter.md) · [Şevval](../docs/rehberler/sevval-flutter.md)
@@ -30,3 +30,5 @@ Göndermeden önce `flutter analyze` ve `flutter test` hatasız geçmeli.
 3. Ekran metinleri İngilizce olmalı (NFR-16).
 
 Giriş şu an sahte: butona basmak yeterli. Gerçek giriş API ile bağlanacak.
+
+İlanlar da sahte veriden (`FakeListingRepository`) geliyor. API hazır olunca `ListingRepository` arayüzünü uygulayan yeni bir sınıf yazılıp `lib/app.dart` içinde değiştirilecek.
