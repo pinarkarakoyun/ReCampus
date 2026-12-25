@@ -1,7 +1,32 @@
 # mobile/ — Flutter mobil uygulama
 
-Bu klasörde RECAMPUS'ın Flutter ile yazılacak mobil uygulaması yer alacak.
+RECAMPUS'ın Flutter ile yazılan mobil uygulaması. Şu an proje iskeleti hazır: navigasyon çalışıyor, ekranların içi boş.
 
-- **Sorumlular:** Pınar (ilan, takas, admin ekranları) ve Şevval (giriş, profil, mesajlaşma, bildirim ekranları)
-- **Ne zaman:** Dönem 2. Dönem 1'de bu klasörde kod yok.
+- **Sorumlular:** Pınar (ilan, arama, takas, admin ekranları) ve Şevval (giriş, profil, mesajlaşma, bildirim ekranları)
 - **Rehberler:** [Pınar](../docs/rehberler/pinar-flutter.md) · [Şevval](../docs/rehberler/sevval-flutter.md)
+
+## Çalıştırma
+
+```bash
+cd mobile
+flutter pub get
+flutter run
+```
+
+Göndermeden önce `flutter analyze` ve `flutter test` hatasız geçmeli.
+
+## Klasörler
+
+| Klasör | İçerik | Sahibi |
+|---|---|---|
+| `lib/core/` | Tema, router, oturum, ortak widget'lar | Ortak: değiştirmeden önce haber ver |
+| `lib/features/home`, `listings`, `search`, `exchange`, `admin` | İlan, arama, takas, yönetici ekranları | Pınar |
+| `lib/features/auth`, `profile`, `messages`, `notifications` | Giriş, profil, mesaj, bildirim ekranları | Şevval |
+
+## Yeni ekran yazarken
+
+1. Kendi ekranının dosyasını aç (ör. `lib/features/home/home_screen.dart`) ve `PlaceholderScreen` yerine gerçek içeriği yaz.
+2. Başka ekrana geçerken adresi `AppRoutes`'tan al: `context.push(AppRoutes.listing(id))`.
+3. Ekran metinleri İngilizce olmalı (NFR-16).
+
+Giriş şu an sahte: butona basmak yeterli. Gerçek giriş API ile bağlanacak.
