@@ -1,6 +1,6 @@
 # mobile/ — Flutter mobil uygulama
 
-RECAMPUS'ın Flutter ile yazılan mobil uygulaması. Navigasyon, ana sayfa ve ilan detayı çalışıyor; diğer ekranların içi henüz boş.
+RECAMPUS'ın Flutter ile yazılan mobil uygulaması. Navigasyon, ana sayfa, ilan detayı ve ilan formu çalışıyor; diğer ekranların içi henüz boş.
 
 - **Sorumlular:** Pınar (ilan, arama, takas, admin ekranları) ve Şevval (giriş, profil, mesajlaşma, bildirim ekranları)
 - **Rehberler:** [Pınar](../docs/rehberler/pinar-flutter.md) · [Şevval](../docs/rehberler/sevval-flutter.md)

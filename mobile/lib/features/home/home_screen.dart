@@ -37,13 +37,28 @@ class _HomeScreenState extends State<HomeScreen> {
   /// Filtreler hızlı değişince eski isteğin geç gelen cevabını atmak için.
   int _lastRequest = 0;
 
+  /// Kaydı süren kalp sayısı. Kendi değişikliğimiz için liste yenilenmez.
+  int _pendingFavorites = 0;
+
   bool get _hasFilters =>
       _type != null || _urgentOnly || _universityIds != null;
 
   @override
   void initState() {
     super.initState();
+    widget.repository.changes.addListener(_onListingsChanged);
     _start();
+  }
+
+  @override
+  void dispose() {
+    widget.repository.changes.removeListener(_onListingsChanged);
+    super.dispose();
+  }
+
+  /// Başka bir ekranda ilan eklendi, değişti, silindi ya da favorilendi.
+  void _onListingsChanged() {
+    if (_pendingFavorites == 0) _load();
   }
 
   Future<void> _start() async {
@@ -103,10 +118,15 @@ class _HomeScreenState extends State<HomeScreen> {
     await Future.wait([UniversityFilterStore.save(null), _load()]);
   }
 
-  Future<void> _openListing(Listing listing) async {
-    await context.push(AppRoutes.listing(listing.id));
-    // Detayda favori değişmiş ya da ilan silinmiş/tamamlanmış olabilir.
-    if (mounted) await _load();
+  Future<void> _toggleFavorite(Listing listing) async {
+    _pendingFavorites++;
+    await toggleFavorite(
+      context,
+      repository: widget.repository,
+      listing: listing,
+      show: (isFavorite) => _showFavorite(listing.id, isFavorite),
+    );
+    _pendingFavorites--;
   }
 
   void _showFavorite(String id, bool isFavorite) {
@@ -237,13 +257,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final listing = _listings[index];
     return ListingCard(
       listing: listing,
-      onTap: () => _openListing(listing),
-      onFavorite: () => toggleFavorite(
-        context,
-        repository: widget.repository,
-        listing: listing,
-        show: (isFavorite) => _showFavorite(listing.id, isFavorite),
-      ),
+      onTap: () => context.push(AppRoutes.listing(listing.id)),
+      onFavorite: () => _toggleFavorite(listing),
     );
   }
 }

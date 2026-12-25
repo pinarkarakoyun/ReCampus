@@ -51,6 +51,7 @@ abstract final class AppTheme {
     ),
     inputDecorationTheme: InputDecorationTheme(
       border: OutlineInputBorder(borderRadius: _radius),
+      hintStyle: const TextStyle(color: AppColors.textMuted),
     ),
   );
 }

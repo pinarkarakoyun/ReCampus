@@ -84,7 +84,6 @@ void main() {
     for (final text in [
       'Calculus Textbook, 8th Edition',
       '150 TL',
-      'Photo 1 / 3',
       'Books',
       'Like new',
       'MATH101',
@@ -96,6 +95,7 @@ void main() {
     ]) {
       expect(inDetail(find.text(text)), findsOneWidget, reason: text);
     }
+    expect(find.bySemanticsLabel('Photo 1 of 3'), findsOneWidget);
   });
 
   testWidgets('optional fields are hidden when empty', (tester) async {

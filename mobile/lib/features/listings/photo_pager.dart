@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
+import 'listing.dart';
+import 'listing_photo_view.dart';
 
 /// Detay sayfasının üstündeki, yana kaydırılan fotoğraflar.
 class PhotoPager extends StatefulWidget {
-  const PhotoPager({super.key, required this.photoCount});
+  const PhotoPager({super.key, required this.photos});
 
-  /// "Aranıyor" ilanlarında 0 olabilir (FR-21).
-  final int photoCount;
+  /// "Aranıyor" ilanlarında boş olabilir (FR-21).
+  final List<ListingPhoto> photos;
 
   @override
   State<PhotoPager> createState() => _PhotoPagerState();
@@ -18,7 +20,8 @@ class _PhotoPagerState extends State<PhotoPager> {
 
   @override
   Widget build(BuildContext context) {
-    final count = widget.photoCount;
+    final photos = widget.photos;
+    final count = photos.length;
     return AspectRatio(
       aspectRatio: 4 / 3,
       child: ColoredBox(
@@ -36,12 +39,10 @@ class _PhotoPagerState extends State<PhotoPager> {
                   PageView.builder(
                     itemCount: count,
                     onPageChanged: (page) => setState(() => _page = page),
-                    // TODO(Pınar): API bağlanınca gerçek fotoğraf gösterilecek.
-                    itemBuilder: (_, index) => Center(
-                      child: Text(
-                        'Photo ${index + 1} / $count',
-                        style: const TextStyle(color: AppColors.textMuted),
-                      ),
+                    itemBuilder: (_, index) => Semantics(
+                      image: true,
+                      label: 'Photo ${index + 1} of $count',
+                      child: ListingPhotoView(photos[index]),
                     ),
                   ),
                   if (count > 1)

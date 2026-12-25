@@ -4,6 +4,7 @@ import '../../core/theme/app_theme.dart';
 import 'favorite_button.dart';
 import 'listing.dart';
 import 'listing_badges.dart';
+import 'listing_photo_view.dart';
 
 /// Ana sayfa, arama ve benzer ilanlarda kullanılan ilan kartı (Şekil 5.1).
 class ListingCard extends StatelessWidget {
@@ -36,17 +37,9 @@ class ListingCard extends StatelessWidget {
           children: [
             Stack(
               children: [
-                // TODO(Pınar): API bağlanınca kapak fotoğrafı gösterilecek.
-                const AspectRatio(
+                AspectRatio(
                   aspectRatio: 4 / 3,
-                  child: ColoredBox(
-                    color: AppColors.photoPlaceholder,
-                    child: Icon(
-                      Icons.image_outlined,
-                      size: 32,
-                      color: AppColors.textMuted,
-                    ),
-                  ),
+                  child: ListingPhotoView(listing.cover),
                 ),
                 if (!listing.isMine)
                   Positioned(
