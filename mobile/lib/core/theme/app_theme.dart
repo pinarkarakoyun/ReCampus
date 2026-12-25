@@ -6,6 +6,9 @@ abstract final class AppColors {
   static const primary = Color(0xFF2E7D32);
   static const primaryLight = Color(0xFFE8F5E9);
   static const urgent = Color(0xFFC62828);
+  static const urgentLight = Color(0xFFFFEBEE);
+  static const photoPlaceholder = Color(0xFFD9D9D9);
+  static const fieldBackground = Color(0xFFF2F2F2);
   static const border = Color(0xFFD0D0D0);
   static const textMuted = Color(0xFF757575);
 }
@@ -26,6 +29,13 @@ abstract final class AppTheme {
       scrolledUnderElevation: 0,
       shape: Border(bottom: BorderSide(color: AppColors.border)),
     ),
+    chipTheme: const ChipThemeData(
+      backgroundColor: Colors.white,
+      selectedColor: AppColors.primaryLight,
+      side: BorderSide(color: AppColors.border),
+      shape: StadiumBorder(),
+    ),
+    bottomSheetTheme: const BottomSheetThemeData(backgroundColor: Colors.white),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         minimumSize: const Size(64, 48),
