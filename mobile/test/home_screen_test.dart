@@ -84,6 +84,7 @@ void main() {
       'Lab Coat',
       'Wireless Headphones',
       'Desk Lamp',
+      'Graphing Calculator',
     ]);
   });
 
@@ -117,7 +118,7 @@ void main() {
     await tap(tester, find.widgetWithText(ChoiceChip, 'Exchange'));
     expect(find.text('No listings match your filters.'), findsOneWidget);
     await tap(tester, find.text('Clear filters'));
-    expect(shownTitles(tester), hasLength(8));
+    expect(shownTitles(tester), hasLength(9));
   });
 
   testWidgets('university choice is remembered on next launch', (tester) async {
@@ -172,7 +173,7 @@ void main() {
     expect(find.textContaining('Could not load listings'), findsOneWidget);
     repository.isOffline = false;
     await tap(tester, find.text('Try again'));
-    expect(shownTitles(tester), hasLength(8));
+    expect(shownTitles(tester), hasLength(9));
   });
 
   testWidgets('large text does not overflow', (tester) async {
