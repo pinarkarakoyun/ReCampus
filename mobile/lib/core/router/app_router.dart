@@ -10,6 +10,7 @@ import '../../features/exchange/offer_exchange_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/listings/listing_detail_screen.dart';
 import '../../features/listings/listing_form_screen.dart';
+import '../../features/listings/listing_repository.dart';
 import '../../features/listings/my_listings_screen.dart';
 import '../../features/messages/chat_screen.dart';
 import '../../features/messages/messages_screen.dart';
@@ -24,7 +25,7 @@ import '../widgets/main_shell.dart';
 import 'app_routes.dart';
 import 'auth_redirect.dart';
 
-GoRouter createRouter(Session session) {
+GoRouter createRouter(Session session, ListingRepository listings) {
   final rootKey = GlobalKey<NavigatorState>();
 
   return GoRouter(
@@ -59,7 +60,7 @@ GoRouter createRouter(Session session) {
             routes: [
               GoRoute(
                 path: AppRoutes.home,
-                builder: (_, _) => const HomeScreen(),
+                builder: (_, _) => HomeScreen(repository: listings),
               ),
             ],
           ),
