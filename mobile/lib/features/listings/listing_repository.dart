@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart' show Listenable;
 import 'listing.dart';
 import 'listing_detail.dart';
 import 'listing_draft.dart';
+import 'listing_filters.dart';
 
 /// İlan silinmiş, kaldırılmış ya da hiç yok.
 class ListingNotFoundException implements Exception {
@@ -28,12 +29,8 @@ abstract interface class ListingRepository {
   Future<Category?> suggestCategory(String title);
 
   /// Yayındaki ilanlar: önce aciller, sonra en yeniden eskiye (FR-23, FR-35).
-  /// GET /listings karşılığıdır. Boş bırakılan filtre uygulanmaz.
-  Future<List<Listing>> fetchListings({
-    ListingType? type,
-    Set<int>? universityIds,
-    bool urgentOnly = false,
-  });
+  /// GET /listings karşılığıdır.
+  Future<List<Listing>> fetchListings(ListingFilters filters);
 
   /// GET /listings/:id. İlan yoksa [ListingNotFoundException] atar.
   Future<ListingDetail> fetchListing(String id);

@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart' show ChangeNotifier, Listenable;
 import 'listing.dart';
 import 'listing_detail.dart';
 import 'listing_draft.dart';
+import 'listing_filters.dart';
 import 'listing_repository.dart';
 
 /// API hazır olana kadar kullanılan sahte veri. Uygulama kapanınca sıfırlanır.
@@ -195,23 +196,40 @@ class FakeListingRepository implements ListingRepository {
   }
 
   @override
-  Future<List<Listing>> fetchListings({
-    ListingType? type,
-    Set<int>? universityIds,
-    bool urgentOnly = false,
-  }) async {
+  Future<List<Listing>> fetchListings(ListingFilters filters) async {
     await Future<void>.delayed(delay);
     return _details
+        .where((d) => d.listing.isActive && _matches(d, filters))
         .map((d) => d.listing)
-        .where((l) => l.isActive)
-        .where((l) => type == null || l.type == type)
-        .where((l) => universityIds?.contains(l.university.id) ?? true)
-        .where((l) => !urgentOnly || l.isUrgent)
         .toList()
       ..sort((a, b) {
         if (a.isUrgent != b.isUrgent) return a.isUrgent ? -1 : 1;
         return b.createdAt.compareTo(a.createdAt);
       });
+  }
+
+  static bool _matches(ListingDetail detail, ListingFilters filters) {
+    final listing = detail.listing;
+    final price = listing.price;
+    final query = filters.query.toLowerCase();
+    bool isSame(Object? filter, Object? value) =>
+        filter == null || filter == value;
+
+    return [
+          listing.title,
+          detail.description,
+          ?detail.courseName,
+        ].any((text) => text.toLowerCase().contains(query)) &&
+        isSame(filters.type, listing.type) &&
+        isSame(filters.category?.id, detail.category.id) &&
+        isSame(filters.condition, detail.condition) &&
+        isSame(filters.faculty, detail.faculty) &&
+        isSame(filters.department, detail.department) &&
+        (filters.universityIds?.contains(listing.university.id) ?? true) &&
+        (!filters.urgentOnly || listing.isUrgent) &&
+        (price == null ||
+            price >= (filters.minPrice ?? 0) &&
+                price <= (filters.maxPrice ?? double.infinity));
   }
 
   @override

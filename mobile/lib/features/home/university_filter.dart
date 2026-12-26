@@ -7,6 +7,10 @@ import '../listings/listing.dart';
 /// (FR-34).
 abstract final class UniversityFilterStore {
   static const _key = 'selected_university_ids';
+  static final _saveCount = ValueNotifier(0);
+
+  /// Seçim kaydedilince haber verir; ana sayfa ve arama aynı seçimi gösterir.
+  static Listenable get changes => _saveCount;
 
   /// Hiç seçim yapılmadıysa null döner; bu "tüm üniversiteler" demektir.
   static Future<Set<int>?> load() async {
@@ -21,6 +25,7 @@ abstract final class UniversityFilterStore {
     } else {
       await prefs.setStringList(_key, [for (final id in ids) '$id']);
     }
+    _saveCount.value++;
   }
 }
 

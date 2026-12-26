@@ -4,6 +4,7 @@ import 'package:recampus/features/home/home_screen.dart';
 import 'package:recampus/features/listings/fake_listing_repository.dart';
 import 'package:recampus/features/listings/listing.dart';
 import 'package:recampus/features/listings/listing_card.dart';
+import 'package:recampus/features/listings/listing_filters.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// [isOffline] açıkken her istek hata verir.
@@ -13,17 +14,9 @@ class _FlakyRepository extends FakeListingRepository {
   bool isOffline = false;
 
   @override
-  Future<List<Listing>> fetchListings({
-    ListingType? type,
-    Set<int>? universityIds,
-    bool urgentOnly = false,
-  }) {
+  Future<List<Listing>> fetchListings(ListingFilters filters) {
     if (isOffline) throw Exception('offline');
-    return super.fetchListings(
-      type: type,
-      universityIds: universityIds,
-      urgentOnly: urgentOnly,
-    );
+    return super.fetchListings(filters);
   }
 
   @override

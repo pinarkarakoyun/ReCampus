@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/router/app_routes.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/form_section.dart';
 import '../../core/widgets/message_view.dart';
 import 'listing.dart';
 import 'listing_detail.dart';
@@ -13,6 +13,7 @@ import 'listing_draft.dart';
 import 'listing_repository.dart';
 import 'photo_field.dart';
 import 'photo_picker.dart';
+import 'price.dart';
 
 /// İlan oluşturma ve düzenleme aynı formdur (Şekil 5.2, UC-20).
 /// [listingId] boşsa yeni ilan, doluysa düzenleme.
@@ -202,8 +203,6 @@ class _ListingFormScreenState extends State<ListingFormScreen> {
     });
   }
 
-  double? _parsePrice() => double.tryParse(_price.text.replaceAll(',', '.'));
-
   static String? _emptyToNull(String text) {
     final trimmed = text.trim();
     return trimmed.isEmpty ? null : trimmed;
@@ -220,7 +219,7 @@ class _ListingFormScreenState extends State<ListingFormScreen> {
       category: _category!,
       condition: _condition!,
       photos: _photos,
-      price: _type == ListingType.sale ? _parsePrice() : null,
+      price: _type == ListingType.sale ? parsePrice(_price.text) : null,
       description: _description.text.trim(),
       courseName: _emptyToNull(_course.text),
       faculty: _faculty?.name,
@@ -354,8 +353,8 @@ class _ListingFormScreenState extends State<ListingFormScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 20,
           children: [
-            _Section(label: 'Listing type', child: _buildTypes()),
-            _Section(
+            FormSection(label: 'Listing type', child: _buildTypes()),
+            FormSection(
               label: 'Photos',
               hint: _type == ListingType.wanted
                   ? 'Optional, up to $maxPhotoCount'
@@ -371,7 +370,7 @@ class _ListingFormScreenState extends State<ListingFormScreen> {
                     : null,
               ),
             ),
-            _Section(
+            FormSection(
               label: 'Title',
               child: TextFormField(
                 key: const Key('title'),
@@ -387,8 +386,8 @@ class _ListingFormScreenState extends State<ListingFormScreen> {
                     value!.trim().isEmpty ? 'Enter a title.' : null,
               ),
             ),
-            _Section(label: 'Category', child: _buildCategory()),
-            _Section(
+            FormSection(label: 'Category', child: _buildCategory()),
+            FormSection(
               label: 'Condition',
               child: DropdownButtonFormField<String>(
                 key: const Key('condition'),
@@ -405,8 +404,8 @@ class _ListingFormScreenState extends State<ListingFormScreen> {
               ),
             ),
             if (_type == ListingType.sale)
-              _Section(label: 'Price', child: _buildPrice()),
-            _Section(
+              FormSection(label: 'Price', child: _buildPrice()),
+            FormSection(
               label: 'Description',
               hint: 'Optional',
               child: TextFormField(
@@ -420,7 +419,7 @@ class _ListingFormScreenState extends State<ListingFormScreen> {
                 onChanged: (_) => _markDirty(),
               ),
             ),
-            _Section(
+            FormSection(
               label: 'Course name',
               hint: 'Optional',
               child: TextFormField(
@@ -434,13 +433,13 @@ class _ListingFormScreenState extends State<ListingFormScreen> {
                 onChanged: (_) => _markDirty(),
               ),
             ),
-            _Section(
+            FormSection(
               label: 'Academic field',
               hint: 'Optional',
               help: 'Pick a faculty, then a department if you want.',
               child: _buildAcademicField(),
             ),
-            _Section(
+            FormSection(
               label: 'Meeting place',
               hint: 'Optional',
               help:
@@ -534,19 +533,12 @@ class _ListingFormScreenState extends State<ListingFormScreen> {
       key: const Key('price'),
       controller: _price,
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
-      inputFormatters: [
-        TextInputFormatter.withFunction(
-          (oldValue, newValue) =>
-              RegExp(r'^\d{0,6}([.,]\d{0,2})?$').hasMatch(newValue.text)
-              ? newValue
-              : oldValue,
-        ),
-      ],
+      inputFormatters: [priceInputFormatter],
       decoration: const InputDecoration(suffixText: 'TL'),
       onChanged: (_) => _markDirty(),
       validator: (value) {
         if (value!.isEmpty) return 'Enter a price.';
-        return (_parsePrice() ?? 0) > 0
+        return (parsePrice(_price.text) ?? 0) > 0
             ? null
             : 'Enter a price above 0, or choose Free as the listing type.';
       },
@@ -655,47 +647,5 @@ class _ListingFormScreenState extends State<ListingFormScreen> {
     if (hours < 1) return 'in less than an hour';
     final (count, unit) = hours < 24 ? (hours, 'hour') : (hours ~/ 24, 'day');
     return 'in about $count $unit${count == 1 ? '' : 's'}';
-  }
-}
-
-/// Başlığı, isteğe bağlı notu ve yardım metni olan form bölümü.
-class _Section extends StatelessWidget {
-  const _Section({
-    required this.label,
-    required this.child,
-    this.hint,
-    this.help,
-  });
-
-  final String label;
-  final String? hint;
-  final String? help;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final help = this.help;
-    const muted = TextStyle(
-      fontSize: 12,
-      fontWeight: FontWeight.normal,
-      color: AppColors.textMuted,
-    );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 6,
-      children: [
-        Text.rich(
-          TextSpan(
-            text: label,
-            children: [
-              if (hint != null) TextSpan(text: '  $hint', style: muted),
-            ],
-          ),
-          style: const TextStyle(fontWeight: FontWeight.w600),
-        ),
-        child,
-        if (help != null) Text(help, style: muted),
-      ],
-    );
   }
 }
