@@ -1,5 +1,7 @@
 import 'dart:typed_data';
 
+import 'price.dart';
+
 /// İlan durumları (FR-29). Silinen ve kaldırılan ilanlar uygulamaya hiç gelmez.
 enum ListingStatus {
   active('Active'),
@@ -95,13 +97,8 @@ class Listing {
   bool get isUrgent =>
       isActive && (urgentUntil?.isAfter(DateTime.now()) ?? false);
 
-  /// "150 TL" veya "149.50 TL"; satış ilanı değilse null.
-  String? get priceLabel {
-    final price = this.price;
-    if (price == null) return null;
-    final isWhole = price == price.roundToDouble();
-    return '${price.toStringAsFixed(isWhole ? 0 : 2)} TL';
-  }
+  /// "150 TL"; satış ilanı değilse null.
+  String? get priceLabel => price == null ? null : formatPrice(price!);
 
   Listing copyWith({ListingStatus? status, bool? isFavorite}) => Listing(
     id: id,

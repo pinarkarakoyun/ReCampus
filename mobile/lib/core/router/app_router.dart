@@ -9,6 +9,7 @@ import '../../features/exchange/exchange_offers_screen.dart';
 import '../../features/exchange/offer_exchange_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/listings/listing_detail_screen.dart';
+import '../../features/listings/listing_filters.dart';
 import '../../features/listings/listing_form_screen.dart';
 import '../../features/listings/listing_repository.dart';
 import '../../features/listings/my_listings_screen.dart';
@@ -68,7 +69,7 @@ GoRouter createRouter(Session session, ListingRepository listings) {
             routes: [
               GoRoute(
                 path: AppRoutes.search,
-                builder: (_, _) => const SearchScreen(),
+                builder: (_, _) => SearchScreen(repository: listings),
                 routes: [
                   GoRoute(
                     path: 'photo',
@@ -77,7 +78,12 @@ GoRouter createRouter(Session session, ListingRepository listings) {
                   GoRoute(
                     path: 'filters',
                     parentNavigatorKey: rootKey,
-                    builder: (_, _) => const FiltersScreen(),
+                    builder: (_, state) => FiltersScreen(
+                      repository: listings,
+                      initial:
+                          state.extra as ListingFilters? ??
+                          const ListingFilters(),
+                    ),
                   ),
                 ],
               ),
